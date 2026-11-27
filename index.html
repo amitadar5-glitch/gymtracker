@@ -259,7 +259,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-11-09 · v17 · 5-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-11-27 · v18 · 5-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -779,7 +779,7 @@ const WORKOUTS = {
       {name:'Wide Grip Lat Pulldown',sets:3,reps:'9',weight:'70',rest:120},
       {name:'Barbell Bent-Over Row',sets:3,reps:'8',weight:'50',rest:120,tip:'Overhand grip only — underhand rowing loads the biceps. Straps are fine.'},
       {name:'Chest Supported Row',sets:3,reps:'10',weight:'32',rest:120},
-      {name:'Incline DB Curl',sets:3,reps:'10',weight:'14',rest:120,tip:'Lower over 3 sec. Pain up to 3/10 is OK if it settles by next morning.'},
+      {name:'Incline DB Curl',sets:3,reps:'10',weight:'14',rest:120,tip:'Lower over 3 sec. Stop if pain rises above 3/10 or is still there the next morning.'},
       {name:'Spider Curl',sets:3,reps:'12',weight:'10',rest:120},
     ],
     mobility:[
@@ -850,25 +850,25 @@ const WORKOUTS = {
   },
   E:{label:'E',title:'PULL · BACK & HINGE',color:'#FFC107',
     exercises:[
-      {name:'Hang Power Clean',sets:3,reps:'3',weight:'50',rest:60,tip:'Arms long — no early elbow bend. Straps are fine.'},
+      {name:'Box Jump',sets:3,reps:'5',weight:'0',rest:60},
       {name:'Deadlift',sets:3,reps:'5',weight:'100',rest:120,tip:'Double-overhand with straps. No mixed grip — it loads the biceps.'},
-      {name:'T-Bar Row',sets:3,reps:'9',weight:'40',rest:120},
+      {name:'T-Bar Row',sets:3,reps:'9',weight:'40',rest:120,tip:'Use straps. Stop if the forearm or elbow complains.'},
       {name:'Seated Leg (Hamstring) Curl',sets:3,reps:'12',weight:'37.5',rest:120},
-      {name:'Cable Biceps Curl',sets:3,reps:'12',weight:'25',rest:120,tip:'Lower over 3 sec. Pain up to 3/10 is OK if it settles by next morning.'},
-      {name:'Concentration Curl',sets:2,reps:'10',weight:'12',rest:120},
+      {name:'Back Extension (45 Degrees)',sets:3,reps:'12',weight:'16',rest:120},
+      {name:'Calf Raises',sets:3,reps:'15',weight:'40',rest:120,tip:'Full stretch at the bottom, 1-sec pause at the top.'},
     ],
     mobility:[
       {name:"World's Greatest Stretch",duration:'3 per side',
         cue:'Step into a deep lunge, both hands inside the front foot. Sink the hips, then rotate the inside arm up to the ceiling with your eyes on the hand; bring it down and reach it under the body. Hips, hamstrings and thoracic rotation in one move.',
         yt:'worlds+greatest+stretch+mobility'},
       {name:'Hip Hinge Drill',duration:'60 sec',
-        cue:'Feet hip-width. Push the hips straight back — like closing a car door with your glutes — back flat, chest up, soft knees. Feel the hamstrings load, then drive the hips forward. Your deadlift and clean pattern.',
+        cue:'Feet hip-width. Push the hips straight back — like closing a car door with your glutes — back flat, chest up, soft knees. Feel the hamstrings load, then drive the hips forward. Your deadlift pattern.',
         yt:'hip+hinge+drill+deadlift+pattern'},
       {name:'Hip Flexor Stretch',duration:'45 sec each side',
         cue:'Half-kneeling. Drive the hips forward and squeeze the rear glute hard. Tight hip flexors make the lower back compensate under a deadlift — this is the fix.',
         yt:'hip+flexor+stretch+kneeling+deadlift'},
       {name:'Neck Warm-Up (CARs + Chin Tucks)',duration:'60–90 sec',
-        cue:'Slow neck circles — 3 each direction, shoulders down. Then 10 chin tucks with a 2-sec hold, and light 4-way isometrics, 5 sec each. Preps the traps for the clean shrug and deadlift lockout.',
+        cue:'Slow neck circles — 3 each direction, shoulders down. Then 10 chin tucks with a 2-sec hold, and light 4-way isometrics, 5 sec each. Preps the neck and traps for the deadlift lockout and heavy rowing.',
         yt:'neck+CARs+chin+tucks+warm+up'},
     ]
   },
@@ -2120,9 +2120,9 @@ function resetCycle(){
   }catch(e){}
 })();
 
-// v16 moved exercise positions (2-min rests, 6 exercises a day), so slot-based swaps are stale
-(function(){ try{ if(localStorage.getItem('gymlog_layout_v16')) return;
-  localStorage.removeItem('gymlog_overrides'); localStorage.setItem('gymlog_layout_v16','1'); }catch(e){} })();
+// v18 changed Pull B's exercises, so slot-based swaps are stale
+(function(){ try{ if(localStorage.getItem('gymlog_layout_v18')) return;
+  localStorage.removeItem('gymlog_overrides'); localStorage.setItem('gymlog_layout_v18','1'); }catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
