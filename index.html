@@ -230,7 +230,7 @@ input[type=number]{-moz-appearance:textfield}
     <div class="workout-card" id="card-B" style="border-color:#FF6B3522" onclick="startWorkout('B')">
       <div class="workout-card-letter" style="color:#FF6B35">B</div>
       <div class="workout-card-title">PULL · BACK &amp; BICEPS</div>
-      <div class="workout-card-sub" id="sub-B">6 EXERCISES · 45 MIN</div>
+      <div class="workout-card-sub" id="sub-B">7 EXERCISES</div>
       <div class="workout-card-last" id="last-B"></div>
       <div class="workout-card-bar" style="background:#FF6B35"></div>
     </div>
@@ -259,7 +259,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-11-27 · v18 · 5-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-11-28 · v19 · 5-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -566,6 +566,7 @@ const EXERCISE_LIBRARY = [
   {name:'Overhead Carry',muscle:'Full Body'},
   {name:'Sled Push',muscle:'Full Body'},
   {name:'Sled Pull',muscle:'Full Body'},
+  {name:'Sled Pull (Backwards)',muscle:'Legs'},
   {name:'Battle Ropes',muscle:'Full Body'},
   {name:'Kettlebell Swing',muscle:'Full Body'},
   {name:'Kettlebell Snatch',muscle:'Full Body'},
@@ -775,12 +776,13 @@ const WORKOUTS = {
   },
   B:{label:'B',title:'PULL · BACK & BICEPS',color:'#FF6B35',
     exercises:[
-      {name:'Kettlebell Snatch',sets:3,reps:'5',weight:'20',rest:60,tip:'Punch through softly at the top. Swap to KB swings if the forearm flares.'},
+      {name:'Kettlebell Swing',sets:3,reps:'10',weight:'20',rest:60,tip:'Snap the hips; the arms just hold the bell. Stop if the forearm complains.'},
       {name:'Wide Grip Lat Pulldown',sets:3,reps:'9',weight:'70',rest:120},
       {name:'Barbell Bent-Over Row',sets:3,reps:'8',weight:'50',rest:120,tip:'Overhand grip only — underhand rowing loads the biceps. Straps are fine.'},
       {name:'Chest Supported Row',sets:3,reps:'10',weight:'32',rest:120},
       {name:'Incline DB Curl',sets:3,reps:'10',weight:'14',rest:120,tip:'Lower over 3 sec. Stop if pain rises above 3/10 or is still there the next morning.'},
       {name:'Spider Curl',sets:3,reps:'12',weight:'10',rest:120},
+      {name:'Sled Pull (Backwards)',sets:3,reps:'20',weight:'0',rest:120,tip:'Reps = metres. Walk backwards with short quick steps, lean back, arms long. Use straps so the legs pull, not the forearm.'},
     ],
     mobility:[
       {name:'Open Book Thoracic Rotation',duration:'45 sec each side',
@@ -789,11 +791,11 @@ const WORKOUTS = {
       {name:"Child's Pose with Lat Stretch",duration:'45 sec each side',
         cue:"From child's pose, walk both hands to one side and lower the chest. Feel it deep in the lat. Reach the top arm further to deepen. Opens the lats for pulldowns and rows.",
         yt:"child's+pose+lat+stretch+mobility"},
-      {name:'Kettlebell Snatch Primer',duration:'60 sec',
-        cue:'Rehearse light: hike the bell back, snap the hips to drive it up, then punch the hand through so it lands soft overhead — no banging the wrist. Five per side. It is a hip-powered pull, not a shoulder raise.',
-        yt:'kettlebell+snatch+technique+progression'},
+      {name:'Kettlebell Swing Primer',duration:'60 sec',
+        cue:'Light bell. Five hinges with the bell on the floor, then five hikes back, then five easy swings to chest height. Hips drive it, arms stay loose.',
+        yt:'kettlebell+swing+technique+hike'},
       {name:'Neck Warm-Up (CARs + Chin Tucks)',duration:'60–90 sec',
-        cue:'Slow neck circles — 3 each direction, shoulders down. Then 10 chin tucks with a 2-sec hold. Finish with light 4-way isometrics (forehead, both sides, back of head), 5 sec each. Preps the traps and neck for heavy rowing and the snatch.',
+        cue:'Slow neck circles — 3 each direction, shoulders down. Then 10 chin tucks with a 2-sec hold. Finish with light 4-way isometrics (forehead, both sides, back of head), 5 sec each. Preps the traps and neck for heavy rowing and the swing.',
         yt:'neck+CARs+chin+tucks+warm+up'},
     ]
   },
@@ -2123,6 +2125,11 @@ function resetCycle(){
 // v18 changed Pull B's exercises, so slot-based swaps are stale
 (function(){ try{ if(localStorage.getItem('gymlog_layout_v18')) return;
   localStorage.removeItem('gymlog_overrides'); localStorage.setItem('gymlog_layout_v18','1'); }catch(e){} })();
+
+// v19 replaced Pull B slot 0 (snatch → swing): drop only that slot's swap
+(function(){ try{ if(localStorage.getItem('gymlog_layout_v19')) return;
+  const o=JSON.parse(localStorage.getItem('gymlog_overrides')||'{}'); delete o['B:0']; delete o['B:6'];
+  localStorage.setItem('gymlog_overrides',JSON.stringify(o)); localStorage.setItem('gymlog_layout_v19','1'); }catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
