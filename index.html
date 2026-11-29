@@ -223,35 +223,35 @@ input[type=number]{-moz-appearance:textfield}
     <div class="workout-card" id="card-A" style="border-color:#00E5FF22" onclick="startWorkout('A')">
       <div class="workout-card-letter" style="color:#00E5FF">A</div>
       <div class="workout-card-title">PUSH · CHEST &amp; TRICEPS</div>
-      <div class="workout-card-sub" id="sub-A">6 EXERCISES · 45 MIN</div>
+      <div class="workout-card-sub" id="sub-A">6 EXERCISES · 50 MIN</div>
       <div class="workout-card-last" id="last-A"></div>
       <div class="workout-card-bar" style="background:#00E5FF"></div>
     </div>
     <div class="workout-card" id="card-B" style="border-color:#FF6B3522" onclick="startWorkout('B')">
       <div class="workout-card-letter" style="color:#FF6B35">B</div>
       <div class="workout-card-title">PULL · BACK &amp; BICEPS</div>
-      <div class="workout-card-sub" id="sub-B">7 EXERCISES</div>
+      <div class="workout-card-sub" id="sub-B">6 EXERCISES · 50 MIN</div>
       <div class="workout-card-last" id="last-B"></div>
       <div class="workout-card-bar" style="background:#FF6B35"></div>
     </div>
     <div class="workout-card" id="card-C" style="border-color:#A8FF3E22" onclick="startWorkout('C')">
       <div class="workout-card-letter" style="color:#A8FF3E">C</div>
       <div class="workout-card-title">LEGS &amp; DELTS</div>
-      <div class="workout-card-sub" id="sub-C">6 EXERCISES · 45 MIN</div>
+      <div class="workout-card-sub" id="sub-C">6 EXERCISES · 50 MIN</div>
       <div class="workout-card-last" id="last-C"></div>
       <div class="workout-card-bar" style="background:#A8FF3E"></div>
     </div>
     <div class="workout-card" id="card-D" style="border-color:#FF2D7822" onclick="startWorkout('D')">
       <div class="workout-card-letter" style="color:#FF2D78">D</div>
       <div class="workout-card-title">PUSH · CHEST &amp; DELTS</div>
-      <div class="workout-card-sub" id="sub-D">6 EXERCISES · 45 MIN</div>
+      <div class="workout-card-sub" id="sub-D">6 EXERCISES · 50 MIN</div>
       <div class="workout-card-last" id="last-D"></div>
       <div class="workout-card-bar" style="background:#FF2D78"></div>
     </div>
     <div class="workout-card" id="card-E" style="grid-column:1/-1;border-color:#FFC10722" onclick="startWorkout('E')">
       <div class="workout-card-letter" style="color:#FFC107">E</div>
       <div class="workout-card-title">PULL · BACK &amp; HINGE</div>
-      <div class="workout-card-sub" id="sub-E">6 EXERCISES · 45 MIN</div>
+      <div class="workout-card-sub" id="sub-E">6 EXERCISES · 50 MIN</div>
       <div class="workout-card-last" id="last-E"></div>
       <div class="workout-card-bar" style="background:#FFC107"></div>
     </div>
@@ -259,7 +259,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-11-28 · v19 · 5-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-11-29 · v20 · 5-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -391,7 +391,7 @@ const TOTAL_CYCLE_WEEKS = 9;   // 8 training + 1 deload
 const SEQUENCE = ['A','B','C','D','E'];
 const STRENGTH_KEYS = new Set(['A','B','C','D','E']); // count toward progressive overload cycle
 // Chest volume progression: key → indices of chest exercises that share extra sets
-const CHEST_VOL_EX = {A:[1,2,3], D:[0,1,2]};
+const CHEST_VOL_EX = {}; // chest progression off — chest stays at 17 sets
 const CHEST_MAX_SETS = 3; // hard cap: never more than 3 sets on any chest exercise
 
 // Week-by-week RIR (Reps In Reserve) targets — index 0 = Week 1, index 8 = Deload
@@ -749,12 +749,12 @@ const MUSCLE_GROUPS = ['All','Chest','Back','Shoulders','Biceps','Triceps','Legs
 const WORKOUTS = {
   A:{label:'A',title:'PUSH · CHEST & TRICEPS',color:'#00E5FF',
     exercises:[
-      {name:'Landmine Clean & Jerk',sets:3,reps:'3',weight:'30',rest:60},
+      {name:'Broad Jump',sets:2,reps:'5',weight:'0',rest:60,tip:'Stands in for the landmine clean & jerk until a physio clears your forearm. Land soft, stick each landing.'},
       {name:'Incline DB Bench Press',sets:3,reps:'7',weight:'34',rest:120},
       {name:'Uni-Lateral Machine Chest Press',sets:2,reps:'8',weight:'50',rest:120},
       {name:'Low to High Cable Flys (Upper Chest)',sets:3,reps:'10',weight:'20',rest:120},
-      {name:'Cable Overhead Tricep Extension',sets:3,reps:'10',weight:'25',rest:120},
-      {name:'Cable Woodchop',sets:3,reps:'10',weight:'15',rest:60},
+      {name:'Cable Overhead Tricep Extension',sets:2,reps:'10',weight:'25',rest:120},
+      {name:'Cable Woodchop',sets:2,reps:'10',weight:'15',rest:60,tip:'Arms long and loose; the torso turns the cable.'},
     ],
     mobility:[
       {name:'Thoracic Spine Rotation (Seated)',duration:'45 sec each side',
@@ -766,9 +766,9 @@ const WORKOUTS = {
       {name:'Doorway Pec Stretch',duration:'45 sec each side',
         cue:'Forearm on the frame, elbow at 90°. Step through and rotate away until you feel the chest open. Keep ribs down. One rep each at low, mid and high arm angles.',
         yt:'doorway+pec+chest+stretch'},
-      {name:'Landmine Hinge & Rack Drill',duration:'60 sec',
-        cue:'Empty bar in the landmine. Rehearse slowly: hinge, drive the hips, shrug the bar into the front rack, then press overhead. Five unloaded reps each side before you load it.',
-        yt:'landmine+clean+and+press+technique'},
+      {name:'Jump Prep (Pogo Hops + Easy Broad Jumps)',duration:'60 sec',
+        cue:'Ten quick pogo hops on the balls of your feet, then three broad jumps at half effort. Land soft with knees out. Never jump cold.',
+        yt:'broad+jump+technique+warm+up'},
       {name:'Neck Warm-Up (CARs + Chin Tucks)',duration:'60–90 sec',
         cue:'Slow neck circles — 3 each direction through your full pain-free range, shoulders down. Then 10 chin tucks: glide the head straight back, hold 2 sec. Finish with light isometrics: palm on the forehead, each side, then the back of the head — push gently 5 sec each way without letting the head move.',
         yt:'neck+CARs+chin+tucks+warm+up'},
@@ -776,13 +776,12 @@ const WORKOUTS = {
   },
   B:{label:'B',title:'PULL · BACK & BICEPS',color:'#FF6B35',
     exercises:[
-      {name:'Kettlebell Swing',sets:3,reps:'10',weight:'20',rest:60,tip:'Snap the hips; the arms just hold the bell. Stop if the forearm complains.'},
-      {name:'Wide Grip Lat Pulldown',sets:3,reps:'9',weight:'70',rest:120},
-      {name:'Barbell Bent-Over Row',sets:3,reps:'8',weight:'50',rest:120,tip:'Overhand grip only — underhand rowing loads the biceps. Straps are fine.'},
-      {name:'Chest Supported Row',sets:3,reps:'10',weight:'32',rest:120},
-      {name:'Incline DB Curl',sets:3,reps:'10',weight:'14',rest:120,tip:'Lower over 3 sec. Stop if pain rises above 3/10 or is still there the next morning.'},
-      {name:'Spider Curl',sets:3,reps:'12',weight:'10',rest:120},
-      {name:'Sled Pull (Backwards)',sets:3,reps:'20',weight:'0',rest:120,tip:'Reps = metres. Walk backwards with short quick steps, lean back, arms long. Use straps so the legs pull, not the forearm.'},
+      {name:'Kettlebell Swing',sets:2,reps:'10',weight:'20',rest:60,tip:'Snap the hips; the arms just hold the bell. Stop if the forearm complains.'},
+      {name:'Reverse Grip Lat Pulldown',sets:3,reps:'9',weight:'60',rest:120,tip:'Palms up, shoulder-width — spares the brachioradialis. Start a little lighter the first week.'},
+      {name:'Barbell Bent-Over Row',sets:3,reps:'8',weight:'50',rest:120,tip:'Underhand (palms up) — overhand loads the brachioradialis. Straps.'},
+      {name:'Chest Supported Row',sets:2,reps:'10',weight:'32',rest:120,tip:'Straps. Use palms-up handles if the machine has them.'},
+      {name:'Incline DB Curl',sets:2,reps:'10',weight:'14',rest:120,tip:'Palm turned fully up the whole rep (thumb-up loads the brachioradialis). Light. Stop if pain rises above 3/10 or is still there the next morning.'},
+      {name:'Sled Pull (Backwards)',sets:2,reps:'20',weight:'0',rest:60,tip:'Reps = metres. Walk backwards with short quick steps, lean back, arms long. Use straps so the legs pull, not the forearm.'},
     ],
     mobility:[
       {name:'Open Book Thoracic Rotation',duration:'45 sec each side',
@@ -801,10 +800,10 @@ const WORKOUTS = {
   },
   C:{label:'C',title:'LEGS & DELTS',color:'#A8FF3E',
     exercises:[
-      {name:'Box Jump',sets:3,reps:'5',weight:'0',rest:60},
-      {name:'Back Squat',sets:3,reps:'6',weight:'60',rest:180,tip:'Full 3:00 rest between sets — the timer is set for you.'},
-      {name:'Leg Extension (Quad)',sets:3,reps:'12',weight:'79',rest:120},
-      {name:'DB Shoulder Press',sets:2,reps:'10',weight:'20',rest:120},
+      {name:'Box Jump',sets:2,reps:'5',weight:'0',rest:60},
+      {name:'Back Squat',sets:2,reps:'6',weight:'60',rest:180,tip:'Full 3:00 rest between sets — the timer is set for you.'},
+      {name:'Leg Extension (Quad)',sets:2,reps:'12',weight:'79',rest:120},
+      {name:'DB Shoulder Press',sets:2,reps:'10',weight:'20',rest:120,tip:'Kick the dumbbells up off your knees — don\'t curl them to your shoulders.'},
       {name:'Chest Supported DB Lateral Raises',sets:3,reps:'15',weight:'10',rest:120},
       {name:'Calf Raises',sets:2,reps:'15',weight:'40',rest:120,tip:'Full stretch at the bottom, 1-sec pause at the top.'},
     ],
@@ -831,9 +830,9 @@ const WORKOUTS = {
       {name:'Machine Chest Press',sets:3,reps:'9',weight:'57',rest:120},
       {name:'Incline Smith Machine Bench Press',sets:3,reps:'8',weight:'60',rest:120},
       {name:'Machine Pec Deck Flys',sets:3,reps:'10',weight:'57',rest:120},
-      {name:'Cable Lateral Raises',sets:3,reps:'15',weight:'10.5',rest:120},
-      {name:'Standing Cable Rear Delt Fly',sets:2,reps:'15',weight:'17.5',rest:120},
-      {name:'Overhead Cable Tricep Extension (Single Arm)',sets:2,reps:'12',weight:'12.5',rest:120},
+      {name:'Cable Lateral Raises',sets:2,reps:'15',weight:'10.5',rest:120},
+      {name:'Standing Cable Rear Delt Fly',sets:1,reps:'15',weight:'17.5',rest:120},
+      {name:'Overhead Cable Tricep Extension (Single Arm)',sets:1,reps:'12',weight:'12.5',rest:120},
     ],
     mobility:[
       {name:'Thread the Needle',duration:'45 sec each side',
@@ -852,12 +851,12 @@ const WORKOUTS = {
   },
   E:{label:'E',title:'PULL · BACK & HINGE',color:'#FFC107',
     exercises:[
-      {name:'Box Jump',sets:3,reps:'5',weight:'0',rest:60},
-      {name:'Deadlift',sets:3,reps:'5',weight:'100',rest:120,tip:'Double-overhand with straps. No mixed grip — it loads the biceps.'},
+      {name:'Box Jump',sets:2,reps:'5',weight:'0',rest:60},
+      {name:'Deadlift',sets:3,reps:'5',weight:'100',rest:120,tip:'Double-overhand with straps. No mixed grip.'},
       {name:'T-Bar Row',sets:3,reps:'9',weight:'40',rest:120,tip:'Use straps. Stop if the forearm or elbow complains.'},
-      {name:'Seated Leg (Hamstring) Curl',sets:3,reps:'12',weight:'37.5',rest:120},
-      {name:'Back Extension (45 Degrees)',sets:3,reps:'12',weight:'16',rest:120},
-      {name:'Calf Raises',sets:3,reps:'15',weight:'40',rest:120,tip:'Full stretch at the bottom, 1-sec pause at the top.'},
+      {name:'Seated Leg (Hamstring) Curl',sets:2,reps:'12',weight:'37.5',rest:120},
+      {name:'Back Extension (45 Degrees)',sets:1,reps:'12',weight:'16',rest:120,tip:'Hold the plate loosely across your chest.'},
+      {name:'Calf Raises',sets:2,reps:'15',weight:'40',rest:120,tip:'Full stretch at the bottom, 1-sec pause at the top.'},
     ],
     mobility:[
       {name:"World's Greatest Stretch",duration:'3 per side',
@@ -1791,7 +1790,7 @@ function startElapsedTicker(){
     elapsedSeconds=Math.max(0,Math.floor((Date.now()-workoutStartedAt)/1000));
     const el=document.getElementById('elapsed-display');
     el.textContent=fmt(elapsedSeconds);
-    el.style.color=elapsedSeconds>45*60?'#FF6B35':''; // past the 45-min target
+    el.style.color=elapsedSeconds>50*60?'#FF6B35':''; // past the 50-min target
     if(elapsedSeconds%30===0) saveWorkoutProgress();   // tab-kill never loses >30s
   };
   tick();
@@ -1821,7 +1820,7 @@ function endWorkout(){
   skipRest();
   renderWeeklyTracker();
   showScreen('home');
-  if(duration) showToast(`WORKOUT ${key} DONE IN ${fmt(duration)}`, duration<=45*60?'ok':'err');
+  if(duration) showToast(`WORKOUT ${key} DONE IN ${fmt(duration)}`, duration<=50*60?'ok':'err');
 }
 
 // ── Unit Toggle ────────────────────────────────────────────────────────────────
@@ -1917,14 +1916,14 @@ function renderWeeklyTracker(){
       :'border-color:'+c+'44;color:'+c+'55'}">${isDone?'✓ ':''}${k}${mins}</div>`;
   }).join('');
 
-  // Each card shows how long that workout took last time (red past the 45-min target)
+  // Each card shows how long that workout took last time (red past the 50-min target)
   keys.forEach(k=>{
     const el=document.getElementById('last-'+k);
     if(!el) return;
     const last=lastTimedSession(k);
     if(!last){ el.textContent=''; return; }
-    const over=last.duration>45*60;
-    el.textContent=`LAST · ${fmt(last.duration)}${over?' · OVER 45':''}`;
+    const over=last.duration>50*60;
+    el.textContent=`LAST · ${fmt(last.duration)}${over?' · OVER 50':''}`;
     el.style.color=over?'#FF6B35':'#8a8a8a';
   });
 
@@ -2130,6 +2129,11 @@ function resetCycle(){
 (function(){ try{ if(localStorage.getItem('gymlog_layout_v19')) return;
   const o=JSON.parse(localStorage.getItem('gymlog_overrides')||'{}'); delete o['B:0']; delete o['B:6'];
   localStorage.setItem('gymlog_overrides',JSON.stringify(o)); localStorage.setItem('gymlog_layout_v19','1'); }catch(e){} })();
+
+// v20 renamed A slot 0, B slot 1 and moved the sled to B slot 5: drop only those swaps
+(function(){ try{ if(localStorage.getItem('gymlog_layout_v20')) return;
+  const o=JSON.parse(localStorage.getItem('gymlog_overrides')||'{}'); ['A:0','B:1','B:5','B:6'].forEach(k=>delete o[k]);
+  localStorage.setItem('gymlog_overrides',JSON.stringify(o)); localStorage.setItem('gymlog_layout_v20','1'); }catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
