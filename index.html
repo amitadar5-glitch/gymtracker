@@ -259,7 +259,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-11-29 · v20 · 5-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-11-30 · v21 · 5-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -781,7 +781,7 @@ const WORKOUTS = {
       {name:'Barbell Bent-Over Row',sets:3,reps:'8',weight:'50',rest:120,tip:'Underhand (palms up) — overhand loads the brachioradialis. Straps.'},
       {name:'Chest Supported Row',sets:2,reps:'10',weight:'32',rest:120,tip:'Straps. Use palms-up handles if the machine has them.'},
       {name:'Incline DB Curl',sets:2,reps:'10',weight:'14',rest:120,tip:'Palm turned fully up the whole rep (thumb-up loads the brachioradialis). Light. Stop if pain rises above 3/10 or is still there the next morning.'},
-      {name:'Sled Pull (Backwards)',sets:2,reps:'20',weight:'0',rest:60,tip:'Reps = metres. Walk backwards with short quick steps, lean back, arms long. Use straps so the legs pull, not the forearm.'},
+      {name:'Sled Push',sets:2,reps:'20',weight:'0',rest:60,tip:'Reps = metres. Hands on the high handles, arms long, wrists neutral — no gripping. Drive with short, powerful steps.'},
     ],
     mobility:[
       {name:'Open Book Thoracic Rotation',duration:'45 sec each side',
@@ -2134,6 +2134,11 @@ function resetCycle(){
 (function(){ try{ if(localStorage.getItem('gymlog_layout_v20')) return;
   const o=JSON.parse(localStorage.getItem('gymlog_overrides')||'{}'); ['A:0','B:1','B:5','B:6'].forEach(k=>delete o[k]);
   localStorage.setItem('gymlog_overrides',JSON.stringify(o)); localStorage.setItem('gymlog_layout_v20','1'); }catch(e){} })();
+
+// v21 swapped B slot 5 (sled pull → sled push): drop only that slot's swap
+(function(){ try{ if(localStorage.getItem('gymlog_layout_v21')) return;
+  const o=JSON.parse(localStorage.getItem('gymlog_overrides')||'{}'); delete o['B:5'];
+  localStorage.setItem('gymlog_overrides',JSON.stringify(o)); localStorage.setItem('gymlog_layout_v21','1'); }catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
