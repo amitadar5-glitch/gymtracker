@@ -259,7 +259,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-03 · v22 · 5-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-03 · v23 · 5-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -749,12 +749,12 @@ const MUSCLE_GROUPS = ['All','Chest','Back','Shoulders','Biceps','Triceps','Legs
 const WORKOUTS = {
   A:{label:'A',title:'PUSH · CHEST & TRICEPS',color:'#00E5FF',
     exercises:[
-      {name:'Broad Jump',sets:2,reps:'5',weight:'0',rest:60,tip:'Stands in for the landmine clean & jerk until a physio clears your forearm. Land soft, stick each landing.'},
+      {name:'Broad Jump',sets:3,reps:'5',weight:'0',rest:60,tip:'Stands in for the landmine clean & jerk until a physio clears your forearm. Land soft, stick each landing.'},
       {name:'Incline DB Bench Press',sets:3,reps:'7',weight:'34',rest:120},
       {name:'Uni-Lateral Machine Chest Press',sets:2,reps:'8',weight:'50',rest:120},
       {name:'Low to High Cable Flys (Upper Chest)',sets:3,reps:'10',weight:'20',rest:120},
-      {name:'Cable Overhead Tricep Extension',sets:2,reps:'10',weight:'25',rest:120},
-      {name:'Cable Woodchop',sets:2,reps:'10',weight:'15',rest:60,tip:'Arms long and loose; the torso turns the cable.'},
+      {name:'Cable Overhead Tricep Extension',sets:3,reps:'10',weight:'25',rest:120},
+      {name:'Cable Woodchop',sets:3,reps:'10',weight:'15',rest:60,tip:'Arms long and loose; the torso turns the cable.'},
     ],
     mobility:[
       {name:'Thoracic Spine Rotation (Seated)',duration:'45 sec each side',
@@ -776,12 +776,12 @@ const WORKOUTS = {
   },
   B:{label:'B',title:'PULL · BACK & BICEPS',color:'#FF6B35',
     exercises:[
-      {name:'Kettlebell Swing',sets:2,reps:'10',weight:'20',rest:60,tip:'Snap the hips; the arms just hold the bell. Stop if the forearm complains.'},
+      {name:'Kettlebell Swing',sets:3,reps:'10',weight:'20',rest:60,tip:'Snap the hips; the arms just hold the bell. Stop if the forearm complains.'},
       {name:'Reverse Grip Lat Pulldown',sets:3,reps:'9',weight:'60',rest:120,tip:'Palms up, shoulder-width — spares the brachioradialis. Start a little lighter the first week.'},
       {name:'Barbell Bent-Over Row',sets:3,reps:'8',weight:'50',rest:120,tip:'Underhand (palms up) — overhand loads the brachioradialis. Straps.'},
-      {name:'Chest Supported Row',sets:2,reps:'10',weight:'32',rest:120,tip:'Straps. Use palms-up handles if the machine has them.'},
+      {name:'Chest Supported Row',sets:3,reps:'10',weight:'32',rest:120,tip:'Straps. Use palms-up handles if the machine has them.'},
       {name:'Incline DB Curl',sets:2,reps:'10',weight:'14',rest:120,tip:'Palm turned fully up the whole rep (thumb-up loads the brachioradialis). Light. Stop if pain rises above 3/10 or is still there the next morning.'},
-      {name:'Sled Push',sets:2,reps:'20',weight:'0',rest:60,tip:'Reps = metres. Hands on the high handles, arms long, wrists neutral — no gripping. Drive with short, powerful steps.'},
+      {name:'Sled Push',sets:3,reps:'20',weight:'0',rest:60,tip:'Reps = metres. Hands on the high handles, arms long, wrists neutral — no gripping. Drive with short, powerful steps.'},
     ],
     mobility:[
       {name:'Open Book Thoracic Rotation',duration:'45 sec each side',
@@ -800,7 +800,7 @@ const WORKOUTS = {
   },
   C:{label:'C',title:'LEGS & DELTS',color:'#A8FF3E',
     exercises:[
-      {name:'Box Jump',sets:1,reps:'5',weight:'0',rest:60},
+      {name:'Box Jump',sets:3,reps:'5',weight:'0',rest:60},
       {name:'Back Squat',sets:3,reps:'6',weight:'60',rest:180,tip:'Full 3:00 rest between sets — the timer is set for you.'},
       {name:'Leg Extension (Quad)',sets:3,reps:'12',weight:'79',rest:120},
       {name:'DB Shoulder Press',sets:2,reps:'10',weight:'20',rest:120,tip:'Kick the dumbbells up off your knees — don\'t curl them to your shoulders.'},
@@ -830,9 +830,9 @@ const WORKOUTS = {
       {name:'Machine Chest Press',sets:3,reps:'9',weight:'57',rest:120},
       {name:'Incline Smith Machine Bench Press',sets:3,reps:'8',weight:'60',rest:120},
       {name:'Machine Pec Deck Flys',sets:3,reps:'10',weight:'57',rest:120},
-      {name:'Cable Lateral Raises',sets:2,reps:'15',weight:'10.5',rest:120},
-      {name:'Standing Cable Rear Delt Fly',sets:1,reps:'15',weight:'17.5',rest:120},
-      {name:'Overhead Cable Tricep Extension (Single Arm)',sets:1,reps:'12',weight:'12.5',rest:120},
+      {name:'Cable Lateral Raises',sets:3,reps:'15',weight:'10.5',rest:120},
+      {name:'Standing Cable Rear Delt Fly',sets:2,reps:'15',weight:'17.5',rest:120},
+      {name:'Overhead Cable Tricep Extension (Single Arm)',sets:2,reps:'12',weight:'12.5',rest:120},
     ],
     mobility:[
       {name:'Thread the Needle',duration:'45 sec each side',
@@ -851,11 +851,11 @@ const WORKOUTS = {
   },
   E:{label:'E',title:'PULL · BACK & HINGE',color:'#FFC107',
     exercises:[
-      {name:'Box Jump',sets:1,reps:'5',weight:'0',rest:60},
+      {name:'Box Jump',sets:3,reps:'5',weight:'0',rest:60},
       {name:'Deadlift',sets:3,reps:'5',weight:'100',rest:120,tip:'Double-overhand with straps. No mixed grip.'},
       {name:'T-Bar Row',sets:3,reps:'9',weight:'40',rest:120,tip:'Use straps. Stop if the forearm or elbow complains.'},
       {name:'Seated Leg (Hamstring) Curl',sets:3,reps:'12',weight:'37.5',rest:120},
-      {name:'Back Extension (45 Degrees)',sets:1,reps:'12',weight:'16',rest:120,tip:'Hold the plate loosely across your chest.'},
+      {name:'Back Extension (45 Degrees)',sets:3,reps:'12',weight:'16',rest:120,tip:'Hold the plate loosely across your chest.'},
       {name:'Calf Raises',sets:3,reps:'15',weight:'40',rest:120,tip:'Full stretch at the bottom, 1-sec pause at the top.'},
     ],
     mobility:[
