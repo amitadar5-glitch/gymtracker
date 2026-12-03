@@ -259,7 +259,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-11-30 · v21 · 5-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-03 · v22 · 5-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -800,9 +800,9 @@ const WORKOUTS = {
   },
   C:{label:'C',title:'LEGS & DELTS',color:'#A8FF3E',
     exercises:[
-      {name:'Box Jump',sets:2,reps:'5',weight:'0',rest:60},
-      {name:'Back Squat',sets:2,reps:'6',weight:'60',rest:180,tip:'Full 3:00 rest between sets — the timer is set for you.'},
-      {name:'Leg Extension (Quad)',sets:2,reps:'12',weight:'79',rest:120},
+      {name:'Box Jump',sets:1,reps:'5',weight:'0',rest:60},
+      {name:'Back Squat',sets:3,reps:'6',weight:'60',rest:180,tip:'Full 3:00 rest between sets — the timer is set for you.'},
+      {name:'Leg Extension (Quad)',sets:3,reps:'12',weight:'79',rest:120},
       {name:'DB Shoulder Press',sets:2,reps:'10',weight:'20',rest:120,tip:'Kick the dumbbells up off your knees — don\'t curl them to your shoulders.'},
       {name:'Chest Supported DB Lateral Raises',sets:3,reps:'15',weight:'10',rest:120},
       {name:'Calf Raises',sets:2,reps:'15',weight:'40',rest:120,tip:'Full stretch at the bottom, 1-sec pause at the top.'},
@@ -851,12 +851,12 @@ const WORKOUTS = {
   },
   E:{label:'E',title:'PULL · BACK & HINGE',color:'#FFC107',
     exercises:[
-      {name:'Box Jump',sets:2,reps:'5',weight:'0',rest:60},
+      {name:'Box Jump',sets:1,reps:'5',weight:'0',rest:60},
       {name:'Deadlift',sets:3,reps:'5',weight:'100',rest:120,tip:'Double-overhand with straps. No mixed grip.'},
       {name:'T-Bar Row',sets:3,reps:'9',weight:'40',rest:120,tip:'Use straps. Stop if the forearm or elbow complains.'},
-      {name:'Seated Leg (Hamstring) Curl',sets:2,reps:'12',weight:'37.5',rest:120},
+      {name:'Seated Leg (Hamstring) Curl',sets:3,reps:'12',weight:'37.5',rest:120},
       {name:'Back Extension (45 Degrees)',sets:1,reps:'12',weight:'16',rest:120,tip:'Hold the plate loosely across your chest.'},
-      {name:'Calf Raises',sets:2,reps:'15',weight:'40',rest:120,tip:'Full stretch at the bottom, 1-sec pause at the top.'},
+      {name:'Calf Raises',sets:3,reps:'15',weight:'40',rest:120,tip:'Full stretch at the bottom, 1-sec pause at the top.'},
     ],
     mobility:[
       {name:"World's Greatest Stretch",duration:'3 per side',
