@@ -252,7 +252,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-10 · v25 · 4-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-10 · v26 · 4-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -829,7 +829,7 @@ const WORKOUTS = {
       {name:'Chest Supported Row',sets:3,reps:'10',weight:'32',rest:120,tip:'Straps. Use palms-up handles if the machine has them.'},
       {name:'Leg Extension (Quad)',sets:3,reps:'12',weight:'79',rest:120},
       {name:'Calf Raises',sets:2,reps:'15',weight:'40',rest:120,tip:'Full stretch at the bottom, 1-sec pause at the top.'},
-      {name:'Sled Push',sets:2,reps:'20',weight:'0',rest:60,tip:'Reps = metres. Hands on the high handles, arms long, wrists neutral — no gripping. Drive with short, powerful steps.'},
+      {name:'Cable Biceps Curl',sets:2,reps:'12',weight:'7',rest:120,tip:'Palm turned fully up, light. Lower over 3 sec. Stop if pain rises above 3/10 or is still there the next morning.'},
     ],
     mobility:[
       {name:'Open Book Thoracic Rotation',duration:'45 sec each side',
@@ -2128,6 +2128,13 @@ function resetCycle(){
     localStorage.setItem(FLAG,'1');
   }catch(e){}
 })();
+
+// v26: D slot 6 sled push → cable curl. Drop that slot's swap and an untouched saved D session
+(function(){ try{ if(localStorage.getItem('gymlog_layout_v26')) return;
+  const o=JSON.parse(localStorage.getItem('gymlog_overrides')||'{}'); delete o['D:6']; localStorage.setItem('gymlog_overrides',JSON.stringify(o));
+  const raw=localStorage.getItem('gymlog_progress');
+  if(raw){ const p=JSON.parse(raw); const done=(p.setData||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>x.done).length,0); if(p.key==='D'&&!done) localStorage.removeItem('gymlog_progress'); }
+  localStorage.setItem('gymlog_layout_v26','1'); }catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
