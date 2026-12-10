@@ -252,7 +252,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-10 · v28 · 4-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-10 · v29 · 4-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -1313,6 +1313,14 @@ function getChestExtraSets(key){
   const totalExtra=3+volWeek*2;
   return key==='A'?Math.floor(totalExtra/2):Math.ceil(totalExtra/2);
 }
+// Biceps progression (agreed Dec 2026): each curl slot gains 1 set per training week,
+// 2 → 3 → 4 → 5 → 6 per session (4 → 12 sets/week), none added in the deload week.
+const BICEPS_PROG = {B:5, D:6};   // slot index of the curl on each pull day
+const BICEPS_MAX_EXTRA = 4;
+function bicepsExtraSets(key, exIdx, week){
+  if(BICEPS_PROG[key]!==exIdx || week>=8) return 0;
+  return Math.min(week, BICEPS_MAX_EXTRA);
+}
 function chestExtraSetsForExercise(key, exIdx, totalExtra, baseSets){
   const idxs=CHEST_VOL_EX[key];
   if(!idxs) return 0;
@@ -1391,9 +1399,12 @@ function startWorkout(key){
       const fillReps=prevSets&&prevSets[0]?prevSets[0].reps:ex.reps;
       const fillWeight=(fillWeightKg*KG_TO_LBS).toFixed(1);
       const extraSets=chestExtraSetsForExercise(key,i,totalChestExtra,ex.sets);
-      const setCount=ex.sets+extraSets;
+      const bicepsExtra=bicepsExtraSets(key,i,currentCycleWeek);
+      const setCount=ex.sets+extraSets+bicepsExtra;
       const volNote=extraSets>0
         ?{text:`📈 CHEST VOL +${extraSets} SET${extraSets>1?'S':''} (${ex.sets+extraSets} total)`,color:'#FFC107'}
+        :bicepsExtra>0
+        ?{text:`💪 BICEPS PROGRESSION +${bicepsExtra} SET${bicepsExtra>1?'S':''} (${setCount} total)`,color:'#FF6B35'}
         :null;
       return {
         name:exName,
