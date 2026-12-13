@@ -252,7 +252,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-13 · v32 · 4-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-13 · v33 · 4-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -934,7 +934,7 @@ function recordExHist(log){
   saveExHist(h);
 }
 
-// Permanent exercise swaps: "<workoutKey>:<slotIndex>" → exercise name
+// Permanent exercise swaps: "<workoutKey>|<default exercise name>" → exercise name
 function loadOverrides(){ try{ const d=localStorage.getItem('gymlog_overrides'); return d?JSON.parse(d):{}; }catch(e){return {};} }
 function saveOverrides(o){ try{ localStorage.setItem('gymlog_overrides',JSON.stringify(o)); }catch(e){} }
 // Permanent swaps are keyed by workout + DEFAULT exercise name ("A|Cable Lateral Raises"),
@@ -2205,6 +2205,12 @@ function resetCycle(){
   const raw=localStorage.getItem('gymlog_progress');
   if(raw){ const p=JSON.parse(raw); const done=(p.setData||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>x.done).length,0); if(!done&&!(p.setData||[]).some(e=>e.isSwapped)) localStorage.removeItem('gymlog_progress'); }
   localStorage.setItem('gymlog_layout_v32','1'); }catch(e){} })();
+
+// v33: restart the rotation so NEXT UP = A (new program starts Sunday with A).
+// Only the rotation start moves; history, workout count and swaps are untouched.
+(function(){ try{ if(localStorage.getItem('gymlog_layout_v33')) return;
+  localStorage.setItem('gymlog_cycle_start',new Date().toISOString());
+  localStorage.setItem('gymlog_layout_v33','1'); }catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
