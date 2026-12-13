@@ -252,7 +252,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-10 · v29 · 4-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-13 · v30 · 4-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -745,8 +745,8 @@ const WORKOUTS = {
       {name:'Broad Jump',sets:3,reps:'5',weight:'0',rest:60,tip:'Stands in for the landmine clean & jerk until a physio clears your forearm. Land soft, stick each landing.'},
       {name:'Incline Barbell Bench Press',sets:3,reps:'7',weight:'60',rest:120,tip:'Unrack with straight arms. Set the safeties just below chest height.'},
       {name:'Uni-Lateral Machine Chest Press',sets:2,reps:'8',weight:'50',rest:120},
-      {name:'Low to High Cable Flys (Upper Chest)',sets:3,reps:'10',weight:'20',rest:120},
-      {name:'Cable Overhead Tricep Extension',sets:3,reps:'10',weight:'25',rest:120},
+      {name:'High to Low Cable Flys',sets:3,reps:'10',weight:'20',rest:120},
+      {name:'Cable Pushdown (Triceps)',sets:3,reps:'10',weight:'25',rest:120},
       {name:'Cable Lateral Raises',sets:3,reps:'15',weight:'10.5',rest:120},
       {name:'Cable Woodchop',sets:3,reps:'10',weight:'15',rest:60,tip:'Arms long and loose; the torso turns the cable.'},
     ],
@@ -805,9 +805,9 @@ const WORKOUTS = {
       {name:'Incline Smith Machine Bench Press',sets:3,reps:'8',weight:'60',rest:120},
       {name:'Machine Pec Deck Flys',sets:3,reps:'10',weight:'57',rest:120},
       {name:'DB Shoulder Press',sets:2,reps:'10',weight:'20',rest:120,tip:'Kick the dumbbells up off your knees — don\'t curl them to your shoulders.'},
-      {name:'Chest Supported DB Lateral Raises',sets:3,reps:'15',weight:'10',rest:120},
+      {name:'DB Lateral Raises',sets:3,reps:'15',weight:'10',rest:120},
       {name:'Standing Cable Rear Delt Fly',sets:2,reps:'15',weight:'17.5',rest:120},
-      {name:'Overhead Cable Tricep Extension (Single Arm)',sets:2,reps:'12',weight:'12.5',rest:120},
+      {name:'Single Arm Cable Pushdown',sets:2,reps:'12',weight:'12.5',rest:120},
     ],
     mobility:[
       {name:'Thread the Needle',duration:'45 sec each side',
@@ -941,9 +941,13 @@ function recordExHist(log){
 // Permanent exercise swaps: "<workoutKey>:<slotIndex>" → exercise name
 function loadOverrides(){ try{ const d=localStorage.getItem('gymlog_overrides'); return d?JSON.parse(d):{}; }catch(e){return {};} }
 function saveOverrides(o){ try{ localStorage.setItem('gymlog_overrides',JSON.stringify(o)); }catch(e){} }
-function setOverride(key,idx,name){ const o=loadOverrides(); o[key+':'+idx]=name; saveOverrides(o); }
-function getOverride(key,idx){ return loadOverrides()[key+':'+idx]||null; }
-function clearOverride(key,idx){ const o=loadOverrides(); delete o[key+':'+idx]; saveOverrides(o); }
+// Permanent swaps are keyed by workout + DEFAULT exercise name ("A|Cable Lateral Raises"),
+// not by position, so changing other exercises in the program never moves or wipes them.
+// Never clear gymlog_overrides in a layout update.
+function overrideKey(key,idx){ const ex=WORKOUTS[key]&&WORKOUTS[key].exercises[idx]; return ex?key+'|'+ex.name:null; }
+function setOverride(key,idx,name){ const k=overrideKey(key,idx); if(!k) return; const o=loadOverrides(); o[k]=name; saveOverrides(o); }
+function getOverride(key,idx){ const k=overrideKey(key,idx); return k?(loadOverrides()[k]||null):null; }
+function clearOverride(key,idx){ const k=overrideKey(key,idx); if(!k) return; const o=loadOverrides(); delete o[k]; saveOverrides(o); }
 
 function getWorkoutCount(){ return parseInt(localStorage.getItem('gymlog_workout_count')||'0'); }
 function incrementWorkoutCount(){ localStorage.setItem('gymlog_workout_count', getWorkoutCount()+1); }
@@ -2161,6 +2165,27 @@ function resetCycle(){
   const raw=localStorage.getItem('gymlog_progress');
   if(raw){ const p=JSON.parse(raw); const done=(p.setData||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>x.done).length,0); if(p.key==='D'&&!done) localStorage.removeItem('gymlog_progress'); }
   localStorage.setItem('gymlog_layout_v26','1'); }catch(e){} })();
+
+// v30: your swaps are now the defaults (A high-to-low flys + cable pushdown, C DB lateral
+// raises + single-arm pushdown). Convert remaining position-based swaps ("A:5") to
+// name-based ones using the v29 layout, and drop an untouched saved A or C session.
+(function(){ try{ if(localStorage.getItem('gymlog_layout_v30')) return;
+  const V29={A:['Broad Jump','Incline Barbell Bench Press','Uni-Lateral Machine Chest Press','Low to High Cable Flys (Upper Chest)','Cable Overhead Tricep Extension','Cable Lateral Raises','Cable Woodchop'],
+    B:['Box Jump','Deadlift','Reverse Grip Lat Pulldown','Barbell Bent-Over Row','Seated Leg (Hamstring) Curl','Incline DB Curl','Calf Raises'],
+    C:['Machine Chest Press','Incline Smith Machine Bench Press','Machine Pec Deck Flys','DB Shoulder Press','Chest Supported DB Lateral Raises','Standing Cable Rear Delt Fly','Overhead Cable Tricep Extension (Single Arm)'],
+    D:['Kettlebell Swing','Back Squat','T-Bar Row','Chest Supported Row','Leg Extension (Quad)','Calf Raises','Cable Biceps Curl']};
+  const o=JSON.parse(localStorage.getItem('gymlog_overrides')||'{}'), n={};
+  Object.keys(o).forEach(k=>{
+    if(k.indexOf('|')>0){ n[k]=o[k]; return; }
+    const m=k.match(/^([A-D]):(\d+)$/); if(!m) return;
+    const old=V29[m[1]]&&V29[m[1]][+m[2]]; if(!old) return;
+    if(!WORKOUTS[m[1]].exercises.some(e=>e.name===old)) return; // slot now has your new default
+    n[m[1]+'|'+old]=o[k];
+  });
+  localStorage.setItem('gymlog_overrides',JSON.stringify(n));
+  const raw=localStorage.getItem('gymlog_progress');
+  if(raw){ const p=JSON.parse(raw); const done=(p.setData||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>x.done).length,0); if((p.key==='A'||p.key==='C')&&!done) localStorage.removeItem('gymlog_progress'); }
+  localStorage.setItem('gymlog_layout_v30','1'); }catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
