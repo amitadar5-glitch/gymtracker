@@ -252,7 +252,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-13 · v33 · 4-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-14 · v34 · 4-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -763,8 +763,8 @@ const WORKOUTS = {
         cue:'Hands on a bench or the floor, arms straight. Let the chest sink between the shoulder blades, then push the floor away to spread them. 12 slow reps. Primes the shoulder blades for pressing.',
         yt:'scapular+push+ups+warm+up'},
       {name:'Forearm & Elbow Prep',duration:'60 sec',
-        cue:'Elbow at your side, bent 90°. Slowly turn the palm up and down 10 times. Then 15 easy curls with no weight, palm fully up, and 10 wrist circles each way. Gentle — it should feel like nothing. Stop if it hurts.',
-        yt:'forearm+elbow+warm+up+tendon'},
+        cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
+        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
     ]
   },
   B:{label:'B',title:'PULL · BACK & REAR DELTS',color:'#FF6B35',
@@ -788,8 +788,8 @@ const WORKOUTS = {
         cue:'Light band at shoulder height, arms straight, palms up. Pull it apart until it touches your chest, squeezing the shoulder blades. 15 slow reps. Wakes up the rear delts and rotator cuff before overhead pressing.',
         yt:'band+pull+apart+palms+up'},
       {name:'Forearm & Elbow Prep',duration:'60 sec',
-        cue:'Elbow at your side, bent 90°. Slowly turn the palm up and down 10 times. Then 15 easy curls with no weight, palm fully up, and 10 wrist circles each way. Gentle — it should feel like nothing. Stop if it hurts.',
-        yt:'forearm+elbow+warm+up+tendon'},
+        cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
+        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
       {name:'Dynamic Leg Swings',duration:'30 sec each leg',
         cue:'Hold a rack for support. Swing one leg front-to-back, building range each rep, 15 per leg. Then 15 side-to-side. Loosens the hamstrings before leg curls.',
         yt:'dynamic+leg+swings+warmup'},
@@ -819,8 +819,8 @@ const WORKOUTS = {
         cue:'Back and forearms flat on the wall, elbows at 90°. Slide arms overhead keeping wrists and elbows in contact. Ribs down. Ten slow reps — primes the shoulders for laterals and pressing.',
         yt:'wall+slides+shoulder+mobility'},
       {name:'Forearm & Elbow Prep',duration:'60 sec',
-        cue:'Elbow at your side, bent 90°. Slowly turn the palm up and down 10 times. Then 15 easy curls with no weight, palm fully up, and 10 wrist circles each way. Gentle — it should feel like nothing. Stop if it hurts.',
-        yt:'forearm+elbow+warm+up+tendon'},
+        cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
+        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
     ]
   },
   D:{label:'D',title:'PULL · BACK & SQUAT',color:'#A8FF3E',
@@ -847,8 +847,8 @@ const WORKOUTS = {
         cue:'Sink into your deepest bodyweight squat, heels down, hands together at your chest. Use your elbows to push the knees out, shift slowly side to side and rock over each foot. Hold a rack upright for balance if needed. Last drill before the bar.',
         yt:'deep+squat+hold+hip+pry+mobility'},
       {name:'Forearm & Elbow Prep',duration:'60 sec',
-        cue:'Elbow at your side, bent 90°. Slowly turn the palm up and down 10 times. Then 15 easy curls with no weight, palm fully up, and 10 wrist circles each way. Gentle — it should feel like nothing. Stop if it hurts.',
-        yt:'forearm+elbow+warm+up+tendon'},
+        cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
+        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
       {name:'Kettlebell Swing Primer',duration:'60 sec',
         cue:'Light bell. Five hinges with the bell on the floor, then five hikes back, then five easy swings to chest height. Hips drive it, arms stay loose.',
         yt:'kettlebell+swing+technique+hike'},
@@ -1515,7 +1515,7 @@ function renderExercises(deload){
           </div>
           <div class="mobility-cue" id="mob-cue-${mi}">
             <div class="mobility-cue-text">${m.cue||''}</div>
-            ${m.yt?`<a class="mobility-yt-btn" href="https://www.youtube.com/results?search_query=${m.yt}" target="_blank" onclick="event.stopPropagation()">▶ Watch on YouTube</a>`:''}
+            ${m.yt||m.video?`<a class="mobility-yt-btn" href="${m.video||'https://www.youtube.com/results?search_query='+m.yt}" target="_blank" onclick="event.stopPropagation()">▶ Watch on YouTube</a>`:''}
           </div>
         </div>
       `).join('')}
