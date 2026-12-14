@@ -252,7 +252,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-14 · v35 · 4-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-14 · v36 · 4-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -771,11 +771,11 @@ const WORKOUTS = {
     exercises:[
       {name:'Reverse Grip Lat Pulldown',sets:3,reps:'9',weight:'60',rest:120,tip:'Palms up, shoulder-width — spares the brachioradialis.'},
       {name:'Seated Cable Row',sets:3,reps:'10',weight:'50',rest:120,tip:'Straps. Straight bar, palms up (underhand) — spares the brachioradialis.'},
-      {name:'Straight Arm Cable Pulldown',sets:3,reps:'12',weight:'20',rest:120,tip:'Arms long, slight hinge. Sweep the bar to your thighs with the lats — no elbow bend, easy on the forearm.'},
-      {name:'Seated Leg (Hamstring) Curl',sets:2,reps:'12',weight:'37.5',rest:120},
+      {name:'Back Extension (45 Degrees)',sets:3,reps:'12',weight:'0',rest:120,tip:'Hips just over the pad edge. Lower slow, then squeeze the glutes to rise to a straight line — don\'t over-arch at the top. Hold a plate at your chest once 12 gets easy.'},
+      {name:'Seated Leg (Hamstring) Curl',sets:3,reps:'12',weight:'37.5',rest:120},
       {name:'Standing Cable Rear Delt Fly',sets:2,reps:'15',weight:'17.5',rest:120},
       {name:'Single Arm Cable Pushdown',sets:3,reps:'12',weight:'12.5',rest:120},
-      {name:'Calf Raises',sets:5,reps:'15',weight:'40',rest:30,tip:'Full stretch at the bottom, 1-sec pause at the top. Little to no rest between sets.'},
+      {name:'Calf Raises',sets:3,reps:'15',weight:'40',rest:30,tip:'Full stretch at the bottom, 1-sec pause at the top. Little to no rest between sets.'},
     ],
     mobility:[
       {name:"World's Greatest Stretch",duration:'3 per side',
@@ -785,7 +785,7 @@ const WORKOUTS = {
         cue:"From child's pose, walk both hands to one side and lower the chest. Feel it deep in the lat. Reach the top arm further to deepen. Opens the lats for pulldowns and rows.",
         yt:"child's+pose+lat+stretch+mobility"},
       {name:'Cat-Cow + Bird Dog (Lower Back Prep)',duration:'90 sec',
-        cue:'On all fours. 1) Cat-cow ×6: slowly round the whole back up to the ceiling, then let the belly sink and lift the chest — move through the lower back, not just the neck. 2) Bird dog ×6 each side: reach the opposite arm and leg long, hold 5 sec, hips level, no arching or twisting. Warms the lower back and switches on the muscles that hold it steady for rows.',
+        cue:'On all fours. 1) Cat-cow ×6: slowly round the whole back up to the ceiling, then let the belly sink and lift the chest — move through the lower back, not just the neck. 2) Bird dog ×6 each side: reach the opposite arm and leg long, hold 5 sec, hips level, no arching or twisting. Warms the lower back and switches on the muscles that hold it steady for rows and back extensions.',
         yt:'bird+dog+exercise',video:'https://www.youtube.com/watch?v=k2azbhhuKuM'},
       {name:'Band Pull-Aparts (Palms Up)',duration:'45 sec',
         cue:'Light band at shoulder height, arms straight, palms up. Pull it apart until it touches your chest, squeezing the shoulder blades. 15 slow reps. Wakes up the rear delts and rotator cuff before overhead pressing.',
@@ -2217,6 +2217,13 @@ function resetCycle(){
 (function(){ try{ if(localStorage.getItem('gymlog_layout_v33')) return;
   localStorage.setItem('gymlog_cycle_start',new Date().toISOString());
   localStorage.setItem('gymlog_layout_v33','1'); }catch(e){} })();
+
+// v36: B — Back Extension replaces Straight Arm Cable Pulldown, hamstring curl 3, calves 3.
+// Swaps are kept. A started B session is kept; an untouched, unswapped one is dropped.
+(function(){ try{ if(localStorage.getItem('gymlog_layout_v36')) return;
+  const raw=localStorage.getItem('gymlog_progress');
+  if(raw){ const p=JSON.parse(raw); const done=(p.setData||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>x.done).length,0); if(p.key==='B'&&!done&&!(p.setData||[]).some(e=>e.isSwapped)) localStorage.removeItem('gymlog_progress'); }
+  localStorage.setItem('gymlog_layout_v36','1'); }catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
