@@ -223,7 +223,7 @@ input[type=number]{-moz-appearance:textfield}
     <div class="workout-card" id="card-A" style="border-color:#00E5FF22" onclick="startWorkout('A')">
       <div class="workout-card-letter" style="color:#00E5FF">A</div>
       <div class="workout-card-title">PUSH · CHEST &amp; ARMS</div>
-      <div class="workout-card-sub" id="sub-A">6 EXERCISES · ~50 MIN</div>
+      <div class="workout-card-sub" id="sub-A">7 EXERCISES · ~50 MIN</div>
       <div class="workout-card-last" id="last-A"></div>
       <div class="workout-card-bar" style="background:#00E5FF"></div>
     </div>
@@ -252,7 +252,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-14 · v36 · 4-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-21 · v37 · 4-DAY CYCLE</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -748,6 +748,7 @@ const WORKOUTS = {
       {name:'Cable Pushdown (Triceps)',sets:3,reps:'10',weight:'25',rest:120},
       {name:'Cable Lateral Raises',sets:3,reps:'15',weight:'10.5',rest:120},
       {name:'Cable Biceps Curl',sets:3,reps:'12',weight:'7',rest:120,tip:'Palm turned fully up, light. Lower over 3 sec. Stop if pain rises above 3/10 or is still there the next morning.'},
+      {name:'Cable Woodchop',sets:3,reps:'10',weight:'15',rest:60,tip:'Arms long and loose; the torso turns the cable. Light grip — stop if the forearm complains.'},
     ],
     mobility:[
       {name:'Thoracic Spine Rotation (Seated)',duration:'45 sec each side',
@@ -2224,6 +2225,12 @@ function resetCycle(){
   const raw=localStorage.getItem('gymlog_progress');
   if(raw){ const p=JSON.parse(raw); const done=(p.setData||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>x.done).length,0); if(p.key==='B'&&!done&&!(p.setData||[]).some(e=>e.isSwapped)) localStorage.removeItem('gymlog_progress'); }
   localStorage.setItem('gymlog_layout_v36','1'); }catch(e){} })();
+
+// v37: Cable Woodchop back on A. Swaps kept; an untouched, unswapped saved A session is dropped.
+(function(){ try{ if(localStorage.getItem('gymlog_layout_v37')) return;
+  const raw=localStorage.getItem('gymlog_progress');
+  if(raw){ const p=JSON.parse(raw); const done=(p.setData||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>x.done).length,0); if(p.key==='A'&&!done&&!(p.setData||[]).some(e=>e.isSwapped)) localStorage.removeItem('gymlog_progress'); }
+  localStorage.setItem('gymlog_layout_v37','1'); }catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
