@@ -24,6 +24,7 @@ html,body{background:var(--bg);color:var(--text);font-family:'Barlow Condensed',
 .app-title{font-family:'Bebas Neue',cursive;font-size:64px;letter-spacing:10px;color:#fff;line-height:1}
 .app-sub{font-size:11px;color:var(--muted);letter-spacing:4px;margin-top:6px}
 .workout-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:420px}
+.workout-grid .workout-card:last-child:nth-child(odd){grid-column:1/-1}
 .workout-card{background:var(--card);border-radius:20px;border:1px solid transparent;padding:24px 20px 20px;cursor:pointer;position:relative;overflow:hidden;transition:transform 0.15s;-webkit-user-select:none}
 .workout-card:active{transform:scale(0.96)}
 .workout-card-letter{font-family:'Bebas Neue',cursive;font-size:76px;line-height:1;margin-bottom:8px}
@@ -222,37 +223,30 @@ input[type=number]{-moz-appearance:textfield}
   <div class="workout-grid">
     <div class="workout-card" id="card-A" style="border-color:#00E5FF22" onclick="startWorkout('A')">
       <div class="workout-card-letter" style="color:#00E5FF">A</div>
-      <div class="workout-card-title">PUSH · CHEST &amp; ARMS</div>
-      <div class="workout-card-sub" id="sub-A">7 EXERCISES · ~50 MIN</div>
+      <div class="workout-card-title">FULL BODY 1 · SQUAT &amp; PULLDOWN</div>
+      <div class="workout-card-sub" id="sub-A">7 EXERCISES · ~60 MIN</div>
       <div class="workout-card-last" id="last-A"></div>
       <div class="workout-card-bar" style="background:#00E5FF"></div>
     </div>
     <div class="workout-card" id="card-B" style="border-color:#FF6B3522" onclick="startWorkout('B')">
       <div class="workout-card-letter" style="color:#FF6B35">B</div>
-      <div class="workout-card-title">PULL · BACK &amp; REAR DELTS</div>
-      <div class="workout-card-sub" id="sub-B">7 EXERCISES · ~50 MIN</div>
+      <div class="workout-card-title">FULL BODY 2 · ROW &amp; HINGE</div>
+      <div class="workout-card-sub" id="sub-B">7 EXERCISES · ~60 MIN</div>
       <div class="workout-card-last" id="last-B"></div>
       <div class="workout-card-bar" style="background:#FF6B35"></div>
     </div>
     <div class="workout-card" id="card-C" style="border-color:#FF2D7822" onclick="startWorkout('C')">
       <div class="workout-card-letter" style="color:#FF2D78">C</div>
-      <div class="workout-card-title">PUSH · CHEST &amp; SHOULDERS</div>
-      <div class="workout-card-sub" id="sub-C">7 EXERCISES · ~50 MIN</div>
+      <div class="workout-card-title">FULL BODY 3 · PRESS &amp; ROW</div>
+      <div class="workout-card-sub" id="sub-C">8 EXERCISES · ~65 MIN</div>
       <div class="workout-card-last" id="last-C"></div>
       <div class="workout-card-bar" style="background:#FF2D78"></div>
-    </div>
-    <div class="workout-card" id="card-D" style="border-color:#A8FF3E22" onclick="startWorkout('D')">
-      <div class="workout-card-letter" style="color:#A8FF3E">D</div>
-      <div class="workout-card-title">PULL · BACK &amp; SQUAT</div>
-      <div class="workout-card-sub" id="sub-D">7 EXERCISES · ~50 MIN</div>
-      <div class="workout-card-last" id="last-D"></div>
-      <div class="workout-card-bar" style="background:#A8FF3E"></div>
     </div>
   </div>
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-21 · v37 · 4-DAY CYCLE</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-26 · v38 · 3-DAY FULL BODY</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -260,10 +254,9 @@ input[type=number]{-moz-appearance:textfield}
   <div class="setup-box">
     <div class="setup-title">LAST WORKOUT DONE?</div>
     <div class="setup-sub">Tell the app which workout you completed most recently so NEXT UP shows correctly.</div>
-    <button class="setup-btn" id="setup-A" onclick="setLastWorkout('A')">A — PUSH · CHEST &amp; ARMS</button>
-    <button class="setup-btn" id="setup-B" onclick="setLastWorkout('B')">B — PULL · BACK &amp; REAR DELTS</button>
-    <button class="setup-btn" id="setup-C" onclick="setLastWorkout('C')">C — PUSH · CHEST &amp; SHOULDERS</button>
-    <button class="setup-btn" id="setup-D" onclick="setLastWorkout('D')">D — PULL · BACK &amp; SQUAT</button>
+    <button class="setup-btn" id="setup-A" onclick="setLastWorkout('A')">A — FULL BODY 1 · SQUAT &amp; PULLDOWN</button>
+    <button class="setup-btn" id="setup-B" onclick="setLastWorkout('B')">B — FULL BODY 2 · ROW &amp; HINGE</button>
+    <button class="setup-btn" id="setup-C" onclick="setLastWorkout('C')">C — FULL BODY 3 · PRESS &amp; ROW</button>
     <button class="setup-cancel" onclick="closeSetupModal()">CANCEL</button>
   </div>
 </div>
@@ -376,12 +369,12 @@ input[type=number]{-moz-appearance:textfield}
 const KG_TO_LBS = 2.20462;
 const LBS_TO_KG = 0.453592;
 const DEFAULT_REST = 120;
-const WORKOUTS_PER_CYCLE = 4;  // A–D = 1 week
+const WORKOUTS_PER_CYCLE = 3;  // A–C = 1 week
 const TOTAL_CYCLE_WEEKS = 9;   // 8 training + 1 deload
 // Rotation keeps the two pull days (B, E) and the two push days (A, D) apart:
 // whatever days you train, back never runs on consecutive workouts.
-const SEQUENCE = ['A','B','C','D'];
-const STRENGTH_KEYS = new Set(['A','B','C','D']); // count toward progressive overload cycle
+const SEQUENCE = ['A','B','C'];
+const STRENGTH_KEYS = new Set(['A','B','C']); // count toward progressive overload cycle
 // Chest volume progression: key → indices of chest exercises that share extra sets
 const CHEST_VOL_EX = {}; // chest progression off — chest stays at 17 sets
 const CHEST_MAX_SETS = 3; // hard cap: never more than 3 sets on any chest exercise
@@ -740,102 +733,15 @@ const MUSCLE_GROUPS = ['All','Chest','Back','Shoulders','Biceps','Triceps','Legs
 
 // ── Workout Definitions ────────────────────────────────────────────────────────
 const WORKOUTS = {
-  A:{label:'A',title:'PUSH · CHEST & ARMS',color:'#00E5FF',
+  A:{label:'A',title:'FULL BODY 1 · SQUAT & PULLDOWN',color:'#00E5FF',
     exercises:[
+      {name:'Hack Squat',sets:3,reps:'8',weight:'40',rest:120,tip:'Feet shoulder-width, mid-platform. Go as deep as you can with heels down and your back flat on the pad.'},
       {name:'Incline Barbell Bench Press',sets:3,reps:'7',weight:'60',rest:120,tip:'Unrack with straight arms. Set the safeties just below chest height.'},
-      {name:'Uni-Lateral Machine Chest Press',sets:2,reps:'8',weight:'50',rest:120},
-      {name:'High to Low Cable Flys',sets:3,reps:'10',weight:'20',rest:120},
-      {name:'Cable Pushdown (Triceps)',sets:3,reps:'10',weight:'25',rest:120},
-      {name:'Cable Lateral Raises',sets:3,reps:'15',weight:'10.5',rest:120},
-      {name:'Cable Biceps Curl',sets:3,reps:'12',weight:'7',rest:120,tip:'Palm turned fully up, light. Lower over 3 sec. Stop if pain rises above 3/10 or is still there the next morning.'},
-      {name:'Cable Woodchop',sets:3,reps:'10',weight:'15',rest:60,tip:'Arms long and loose; the torso turns the cable. Light grip — stop if the forearm complains.'},
-    ],
-    mobility:[
-      {name:'Thoracic Spine Rotation (Seated)',duration:'45 sec each side',
-        cue:'Sit upright on a bench, hands lightly behind your head. Rotate ONLY your upper back — left, then right. Hips stay square. Lead with your elbow and eyes, exhale at end range.',
-        yt:'seated+thoracic+rotation+mobility'},
-      {name:'Around the World (Shoulder Warm-Up)',duration:'10–12 slow reps',
-        cue:'Light dumbbells (2–5 kg) at your thighs, palms forward, arms almost straight. Sweep them out to the sides and up in one big arc until they meet overhead, then reverse the same path down. Slow and controlled, ribs down. Warms all three delt heads and the rotator cuff through full range before you press.',
-        yt:'around+the+world+shoulder+warm+up'},
-      {name:'Doorway Pec Stretch',duration:'45 sec each side',
-        cue:'Forearm on the frame, elbow at 90°. Step through and rotate away until you feel the chest open. Keep ribs down. One rep each at low, mid and high arm angles.',
-        yt:'doorway+pec+chest+stretch'},
-      {name:'Scap Push-Ups',duration:'45 sec',
-        cue:'Hands on a bench or the floor, arms straight. Let the chest sink between the shoulder blades, then push the floor away to spread them. 12 slow reps. Primes the shoulder blades for pressing.',
-        yt:'scapular+push+ups+warm+up'},
-      {name:'Forearm & Elbow Prep',duration:'60 sec',
-        cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
-        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
-    ]
-  },
-  B:{label:'B',title:'PULL · BACK & REAR DELTS',color:'#FF6B35',
-    exercises:[
-      {name:'Reverse Grip Lat Pulldown',sets:3,reps:'9',weight:'60',rest:120,tip:'Palms up, shoulder-width — spares the brachioradialis.'},
-      {name:'Seated Cable Row',sets:3,reps:'10',weight:'50',rest:120,tip:'Straps. Straight bar, palms up (underhand) — spares the brachioradialis.'},
-      {name:'Back Extension (45 Degrees)',sets:3,reps:'12',weight:'0',rest:120,tip:'Hips just over the pad edge. Lower slow, then squeeze the glutes to rise to a straight line — don\'t over-arch at the top. Hold a plate at your chest once 12 gets easy.'},
-      {name:'Seated Leg (Hamstring) Curl',sets:3,reps:'12',weight:'37.5',rest:120},
-      {name:'Standing Cable Rear Delt Fly',sets:2,reps:'15',weight:'17.5',rest:120},
-      {name:'Single Arm Cable Pushdown',sets:3,reps:'12',weight:'12.5',rest:120},
-      {name:'Calf Raises',sets:3,reps:'15',weight:'40',rest:30,tip:'Full stretch at the bottom, 1-sec pause at the top. Little to no rest between sets.'},
-    ],
-    mobility:[
-      {name:"World's Greatest Stretch",duration:'3 per side',
-        cue:'Step into a deep lunge, both hands inside the front foot. Sink the hips, then rotate the inside arm up to the ceiling with your eyes on the hand; bring it down and reach it under the body. Hips, hamstrings and thoracic rotation in one move.',
-        yt:'worlds+greatest+stretch+mobility'},
-      {name:"Child's Pose with Lat Stretch",duration:'45 sec each side',
-        cue:"From child's pose, walk both hands to one side and lower the chest. Feel it deep in the lat. Reach the top arm further to deepen. Opens the lats for pulldowns and rows.",
-        yt:"child's+pose+lat+stretch+mobility"},
-      {name:'Cat-Cow + Bird Dog (Lower Back Prep)',duration:'90 sec',
-        cue:'On all fours. 1) Cat-cow ×6: slowly round the whole back up to the ceiling, then let the belly sink and lift the chest — move through the lower back, not just the neck. 2) Bird dog ×6 each side: reach the opposite arm and leg long, hold 5 sec, hips level, no arching or twisting. Warms the lower back and switches on the muscles that hold it steady for rows and back extensions.',
-        yt:'bird+dog+exercise',video:'https://www.youtube.com/watch?v=k2azbhhuKuM'},
-      {name:'Band Pull-Aparts (Palms Up)',duration:'45 sec',
-        cue:'Light band at shoulder height, arms straight, palms up. Pull it apart until it touches your chest, squeezing the shoulder blades. 15 slow reps. Wakes up the rear delts and rotator cuff before overhead pressing.',
-        yt:'band+pull+apart+palms+up'},
-      {name:'Forearm & Elbow Prep',duration:'60 sec',
-        cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
-        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
-      {name:'Dynamic Leg Swings',duration:'30 sec each leg',
-        cue:'Hold a rack for support. Swing one leg front-to-back, building range each rep, 15 per leg. Then 15 side-to-side. Loosens the hamstrings before leg curls.',
-        yt:'dynamic+leg+swings+warmup'},
-    ]
-  },
-  C:{label:'C',title:'PUSH · CHEST & SHOULDERS',color:'#FF2D78',
-    exercises:[
-      {name:'Machine Chest Press',sets:3,reps:'9',weight:'57',rest:120},
-      {name:'Incline Smith Machine Bench Press',sets:3,reps:'8',weight:'60',rest:120},
+      {name:'Reverse Grip Lat Pulldown',sets:5,reps:'9',weight:'60',rest:120,tip:'Palms up, shoulder-width — spares the brachioradialis.'},
       {name:'Machine Pec Deck Flys',sets:3,reps:'10',weight:'57',rest:120},
-      {name:'DB Shoulder Press',sets:2,reps:'10',weight:'20',rest:120,tip:'Kick the dumbbells up off your knees — don\'t curl them to your shoulders.'},
-      {name:'DB Lateral Raises',sets:3,reps:'15',weight:'10',rest:120},
-      {name:'Incline DB Curl',sets:3,reps:'10',weight:'14',rest:120,tip:'Palm turned fully up the whole rep (thumb-up loads the brachioradialis). Light. Stop if pain rises above 3/10 or is still there the next morning.'},
+      {name:'Cable Lateral Raises',sets:3,reps:'15',weight:'10.5',rest:120},
       {name:'Cable Pushdown (Triceps)',sets:3,reps:'10',weight:'25',rest:120},
-    ],
-    mobility:[
-      {name:'Thread the Needle',duration:'45 sec each side',
-        cue:'On all fours, slide one arm under the body along the floor until shoulder and ear touch down. Hold and breathe. Then reach the same arm up to the ceiling. Thoracic rotation for pressing.',
-        yt:'thread+the+needle+thoracic+mobility'},
-      {name:'Around the World (Shoulder Warm-Up)',duration:'10–12 slow reps',
-        cue:'Light dumbbells (2–5 kg) at your thighs, palms forward, arms almost straight. Sweep them out to the sides and up in one big arc until they meet overhead, then reverse the same path down. Slow and controlled, ribs down. Warms all three delt heads and the rotator cuff through full range before you press.',
-        yt:'around+the+world+shoulder+warm+up'},
-      {name:'Doorway Pec Stretch',duration:'45 sec each side',
-        cue:'Forearm on the frame, elbow at 90°. Step through and rotate away until you feel the chest open. Keep ribs down. One rep each at low, mid and high arm angles.',
-        yt:'doorway+pec+chest+stretch'},
-      {name:'Wall Slides (Scap Prep)',duration:'45 sec',
-        cue:'Back and forearms flat on the wall, elbows at 90°. Slide arms overhead keeping wrists and elbows in contact. Ribs down. Ten slow reps — primes the shoulders for laterals and pressing.',
-        yt:'wall+slides+shoulder+mobility'},
-      {name:'Forearm & Elbow Prep',duration:'60 sec',
-        cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
-        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
-    ]
-  },
-  D:{label:'D',title:'PULL · BACK & SQUAT',color:'#A8FF3E',
-    exercises:[
-      {name:'Kettlebell Swing',sets:3,reps:'10',weight:'20',rest:60,tip:'Snap the hips; the arms just hold the bell. Stop if the forearm complains.'},
-      {name:'Back Squat',sets:3,reps:'6',weight:'60',rest:180,tip:'Full 3:00 rest between sets — the timer is set for you.'},
-      {name:'T-Bar Row',sets:3,reps:'9',weight:'40',rest:120,tip:'Use straps. Stop if the forearm or elbow complains.'},
-      {name:'Chest Supported Row',sets:3,reps:'10',weight:'32',rest:120,tip:'Straps. Use palms-up handles if the machine has them.'},
-      {name:'Machine High Row',sets:3,reps:'10',weight:'45',rest:120,tip:'Straps. Use palms-up handles if the machine has them. Stop if the forearm complains.'},
-      {name:'Leg Extension (Quad)',sets:2,reps:'12',weight:'79',rest:120},
-      {name:'Cable Biceps Curl',sets:3,reps:'12',weight:'7',rest:120,tip:'Palm turned fully up, light. Lower over 3 sec. Stop if pain rises above 3/10 or is still there the next morning.'},
+      {name:'Calf Raises',sets:3,reps:'15',weight:'40',rest:30,tip:'Full stretch at the bottom, 1-sec pause at the top. Little to no rest between sets.'},
     ],
     mobility:[
       {name:'Open Book Thoracic Rotation',duration:'45 sec each side',
@@ -850,18 +756,72 @@ const WORKOUTS = {
       {name:'Deep Squat Hold (Hip Pry)',duration:'60 sec',
         cue:'Sink into your deepest bodyweight squat, heels down, hands together at your chest. Use your elbows to push the knees out, shift slowly side to side and rock over each foot. Hold a rack upright for balance if needed. Last drill before the bar.',
         yt:'deep+squat+hold+hip+pry+mobility'},
+      {name:'Around the World (Shoulder Warm-Up)',duration:'10–12 slow reps',
+        cue:'Light dumbbells (2–5 kg) at your thighs, palms forward, arms almost straight. Sweep them out to the sides and up in one big arc until they meet overhead, then reverse the same path down. Slow and controlled, ribs down. Warms all three delt heads and the rotator cuff through full range before you press.',
+        yt:'around+the+world+shoulder+warm+up'},
       {name:'Forearm & Elbow Prep',duration:'60 sec',
         cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
         yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
+    ]
+  },
+  B:{label:'B',title:'FULL BODY 2 · ROW & HINGE',color:'#FF6B35',
+    exercises:[
+      {name:'Machine Chest Press',sets:3,reps:'9',weight:'57',rest:120},
+      {name:'T-Bar Row',sets:5,reps:'9',weight:'40',rest:120,tip:'Use straps. Stop if the forearm or elbow complains.'},
+      {name:'High to Low Cable Flys',sets:3,reps:'10',weight:'20',rest:120},
+      {name:'Back Extension (45 Degrees)',sets:3,reps:'12',weight:'0',rest:120,tip:'Hips just over the pad edge. Lower slow, then squeeze the glutes to rise to a straight line — don\'t over-arch at the top. Hold a plate at your chest once 12 gets easy.'},
+      {name:'Seated Leg (Hamstring) Curl',sets:3,reps:'12',weight:'37.5',rest:120},
+      {name:'Incline DB Curl',sets:3,reps:'10',weight:'14',rest:120,tip:'Palm turned fully up the whole rep (thumb-up loads the brachioradialis). Light. Stop if pain rises above 3/10 or is still there the next morning.'},
+      {name:'Cable Woodchop',sets:3,reps:'10',weight:'15',rest:60,tip:'Arms long and loose; the torso turns the cable. Light grip — stop if the forearm complains.'},
+    ],
+    mobility:[
+      {name:"World's Greatest Stretch",duration:'3 per side',
+        cue:'Step into a deep lunge, both hands inside the front foot. Sink the hips, then rotate the inside arm up to the ceiling with your eyes on the hand; bring it down and reach it under the body. Hips, hamstrings and thoracic rotation in one move.',
+        yt:'worlds+greatest+stretch+mobility'},
       {name:'Cat-Cow + Bird Dog (Lower Back Prep)',duration:'90 sec',
-        cue:'On all fours. 1) Cat-cow ×6: slowly round the whole back up to the ceiling, then let the belly sink and lift the chest — move through the lower back, not just the neck. 2) Bird dog ×6 each side: reach the opposite arm and leg long, hold 5 sec, hips level, no arching or twisting. Warms the lower back and switches on the muscles that hold it steady for swings, squats and rows.',
+        cue:'On all fours. 1) Cat-cow ×6: slowly round the whole back up to the ceiling, then let the belly sink and lift the chest — move through the lower back, not just the neck. 2) Bird dog ×6 each side: reach the opposite arm and leg long, hold 5 sec, hips level, no arching or twisting. Warms the lower back and switches on the muscles that hold it steady for rows and back extensions.',
         yt:'bird+dog+exercise',video:'https://www.youtube.com/watch?v=k2azbhhuKuM'},
-      {name:'Kettlebell Swing Primer',duration:'60 sec',
-        cue:'Light bell. Five hinges with the bell on the floor, then five hikes back, then five easy swings to chest height. Hips drive it, arms stay loose.',
-        yt:'kettlebell+swing+technique+hike'},
-      {name:'Neck Warm-Up (Pre-Squat)',duration:'90 sec',
-        cue:'The bar sits on your upper traps today, so give the neck a full prep: 3 slow circles each way, 10 chin tucks with a 2-sec hold, then 4-way isometrics (front, both sides, back) — 5 sec each, pushing gently into your palm. Finish with 10 slow shrugs.',
-        yt:'neck+warm+up+before+squats'},
+      {name:'Around the World (Shoulder Warm-Up)',duration:'10–12 slow reps',
+        cue:'Light dumbbells (2–5 kg) at your thighs, palms forward, arms almost straight. Sweep them out to the sides and up in one big arc until they meet overhead, then reverse the same path down. Slow and controlled, ribs down. Warms all three delt heads and the rotator cuff through full range before you press.',
+        yt:'around+the+world+shoulder+warm+up'},
+      {name:'Forearm & Elbow Prep',duration:'60 sec',
+        cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
+        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
+      {name:'Dynamic Leg Swings',duration:'30 sec each leg',
+        cue:'Hold a rack for support. Swing one leg front-to-back, building range each rep, 15 per leg. Then 15 side-to-side. Loosens the hamstrings before leg curls.',
+        yt:'dynamic+leg+swings+warmup'},
+    ]
+  },
+  C:{label:'C',title:'FULL BODY 3 · PRESS & ROW',color:'#FF2D78',
+    exercises:[
+      {name:'Incline Smith Machine Bench Press',sets:3,reps:'8',weight:'60',rest:120},
+      {name:'Uni-Lateral Machine Chest Press',sets:2,reps:'8',weight:'50',rest:120},
+      {name:'Seated Cable Row',sets:5,reps:'10',weight:'50',rest:120,tip:'Straps. Straight bar, palms up (underhand) — spares the brachioradialis.'},
+      {name:'DB Shoulder Press',sets:3,reps:'10',weight:'20',rest:120,tip:'Kick the dumbbells up off your knees — don\'t curl them to your shoulders.'},
+      {name:'DB Lateral Raises',sets:3,reps:'15',weight:'10',rest:120},
+      {name:'Single Arm Cable Pushdown',sets:3,reps:'12',weight:'12.5',rest:120},
+      {name:'Cable Biceps Curl',sets:3,reps:'12',weight:'7',rest:120,tip:'Palm turned fully up, light. Lower over 3 sec. Stop if pain rises above 3/10 or is still there the next morning.'},
+      {name:'Leg Extension (Quad)',sets:2,reps:'12',weight:'79',rest:120},
+    ],
+    mobility:[
+      {name:'Thread the Needle',duration:'45 sec each side',
+        cue:'On all fours, slide one arm under the body along the floor until shoulder and ear touch down. Hold and breathe. Then reach the same arm up to the ceiling. Thoracic rotation for pressing.',
+        yt:'thread+the+needle+thoracic+mobility'},
+      {name:'Around the World (Shoulder Warm-Up)',duration:'10–12 slow reps',
+        cue:'Light dumbbells (2–5 kg) at your thighs, palms forward, arms almost straight. Sweep them out to the sides and up in one big arc until they meet overhead, then reverse the same path down. Slow and controlled, ribs down. Warms all three delt heads and the rotator cuff through full range before you press.',
+        yt:'around+the+world+shoulder+warm+up'},
+      {name:'Doorway Pec Stretch',duration:'45 sec each side',
+        cue:'Forearm on the frame, elbow at 90°. Step through and rotate away until you feel the chest open. Keep ribs down. One rep each at low, mid and high arm angles.',
+        yt:'doorway+pec+chest+stretch'},
+      {name:'Wall Slides (Scap Prep)',duration:'45 sec',
+        cue:'Back and forearms flat on the wall, elbows at 90°. Slide arms overhead keeping wrists and elbows in contact. Ribs down. Ten slow reps — primes the shoulders for laterals and pressing.',
+        yt:'wall+slides+shoulder+mobility'},
+      {name:'Band Pull-Aparts (Palms Up)',duration:'45 sec',
+        cue:'Light band at shoulder height, arms straight, palms up. Pull it apart until it touches your chest, squeezing the shoulder blades. 15 slow reps. Wakes up the rear delts and rotator cuff before overhead pressing.',
+        yt:'band+pull+apart+palms+up'},
+      {name:'Forearm & Elbow Prep',duration:'60 sec',
+        cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
+        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
     ]
   },
 };
@@ -1322,7 +1282,7 @@ function getChestExtraSets(key){
 }
 // Biceps progression (agreed Dec 2026): each curl slot gains 1 set per training week,
 // 2 → 3 → 4 → 5 → 6 per session (4 → 12 sets/week), none added in the deload week.
-const BICEPS_PROG = {};  // off — biceps fixed at 3 sets on A, C and D (9/week)   // slot index of the curl on each pull day
+const BICEPS_PROG = {};  // off — biceps fixed at 3 sets on B and C (6/week)   // slot index of the curl on each pull day
 const BICEPS_MAX_EXTRA = 4;
 function bicepsExtraSets(key, exIdx, week){
   if(BICEPS_PROG[key]!==exIdx || week>=8) return 0;
@@ -1796,7 +1756,7 @@ function startElapsedTicker(){
     elapsedSeconds=Math.max(0,Math.floor((Date.now()-workoutStartedAt)/1000));
     const el=document.getElementById('elapsed-display');
     el.textContent=fmt(elapsedSeconds);
-    el.style.color=elapsedSeconds>50*60?'#FF6B35':''; // past the 50-min target
+    el.style.color=elapsedSeconds>65*60?'#FF6B35':''; // past the ~60-min target (65 min allows Day 3)
     if(elapsedSeconds%30===0) saveWorkoutProgress();   // tab-kill never loses >30s
   };
   tick();
@@ -1826,7 +1786,7 @@ function endWorkout(){
   skipRest();
   renderWeeklyTracker();
   showScreen('home');
-  if(duration) showToast(`WORKOUT ${key} DONE IN ${fmt(duration)}`, duration<=50*60?'ok':'err');
+  if(duration) showToast(`WORKOUT ${key} DONE IN ${fmt(duration)}`, duration<=65*60?'ok':'err');
 }
 
 // ── Unit Toggle ────────────────────────────────────────────────────────────────
@@ -1922,14 +1882,14 @@ function renderWeeklyTracker(){
       :'border-color:'+c+'44;color:'+c+'55'}">${isDone?'✓ ':''}${k}${mins}</div>`;
   }).join('');
 
-  // Each card shows how long that workout took last time (red past the 50-min target)
+  // Each card shows how long that workout took last time (flagged past the ~60-min target)
   keys.forEach(k=>{
     const el=document.getElementById('last-'+k);
     if(!el) return;
     const last=lastTimedSession(k);
     if(!last){ el.textContent=''; return; }
-    const over=last.duration>50*60;
-    el.textContent=`LAST · ${fmt(last.duration)}${over?' · OVER 50':''}`;
+    const over=last.duration>65*60;
+    el.textContent=`LAST · ${fmt(last.duration)}${over?' · OVER 65':''}`;
     el.style.color=over?'#FF6B35':'#8a8a8a';
   });
 
@@ -2182,7 +2142,7 @@ function resetCycle(){
     if(k.indexOf('|')>0){ n[k]=o[k]; return; }
     const m=k.match(/^([A-D]):(\d+)$/); if(!m) return;
     const old=V29[m[1]]&&V29[m[1]][+m[2]]; if(!old) return;
-    if(!WORKOUTS[m[1]].exercises.some(e=>e.name===old)) return; // slot now has your new default
+    if(!WORKOUTS[m[1]]||!WORKOUTS[m[1]].exercises.some(e=>e.name===old)) return; // slot now has your new default
     n[m[1]+'|'+old]=o[k];
   });
   localStorage.setItem('gymlog_overrides',JSON.stringify(n));
@@ -2231,6 +2191,27 @@ function resetCycle(){
   const raw=localStorage.getItem('gymlog_progress');
   if(raw){ const p=JSON.parse(raw); const done=(p.setData||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>x.done).length,0); if(p.key==='A'&&!done&&!(p.setData||[]).some(e=>e.isSwapped)) localStorage.removeItem('gymlog_progress'); }
   localStorage.setItem('gymlog_layout_v37','1'); }catch(e){} })();
+
+// v38: 3-day full body (Dec 2026). Week 1, NEXT UP = A. History and saved weights are kept.
+// Swaps follow their exercise: kept where it still is, moved to the day it moved to.
+// Saved sessions from the old layout are dropped unless started; a D session is always dropped.
+(function(){ try{ if(localStorage.getItem('gymlog_cycle_3day_202612')) return;
+  localStorage.setItem('gymlog_workout_count','0');
+  localStorage.setItem('gymlog_cycle_start',new Date().toISOString());
+  const o=JSON.parse(localStorage.getItem('gymlog_overrides')||'{}'), n={};
+  Object.keys(o).forEach(k=>{
+    const bar=k.indexOf('|'); if(bar<1){ return; }
+    const key=k.slice(0,bar), name=k.slice(bar+1);
+    if(WORKOUTS[key]&&WORKOUTS[key].exercises.some(e=>e.name===name)){ if(!n[k]) n[k]=o[k]; return; }
+    const to=SEQUENCE.find(K=>WORKOUTS[K].exercises.some(e=>e.name===name));
+    if(to){ const nk=to+'|'+name; if(!n[nk]&&!o[nk]) n[nk]=o[k]; }
+    else n[k]=o[k]; // exercise not in the plan now: keep the swap in case it comes back
+  });
+  localStorage.setItem('gymlog_overrides',JSON.stringify(n));
+  const raw=localStorage.getItem('gymlog_progress');
+  if(raw){ const p=JSON.parse(raw); const done=(p.setData||[]).reduce((a,e)=>a+(e.sets||[]).filter(x=>x.done).length,0); if(!WORKOUTS[p.key]||!done) localStorage.removeItem('gymlog_progress'); }
+  localStorage.setItem('gymlog_cycle_3day_202612','1');
+}catch(e){} })();
 
 // ── Page Load Bootstrap ────────────────────────────────────────────────────────
 initChestVolume();
