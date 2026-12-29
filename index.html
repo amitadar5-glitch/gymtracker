@@ -246,7 +246,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-26 · v38 · 3-DAY FULL BODY</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-29 · v39 · 3-DAY FULL BODY</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -776,8 +776,14 @@ const WORKOUTS = {
     ],
     mobility:[
       {name:"World's Greatest Stretch",duration:'3 per side',
-        cue:'Step into a deep lunge, both hands inside the front foot. Sink the hips, then rotate the inside arm up to the ceiling with your eyes on the hand; bring it down and reach it under the body. Hips, hamstrings and thoracic rotation in one move.',
+        cue:'Step into a deep lunge, both hands inside the front foot. Sink the hips, then rotate the inside arm up to the ceiling with your eyes on the hand; bring it down and reach it under the body. Then straighten the front leg and sit the hips back for 2 sec to stretch the hamstring. Hip flexors, hamstrings and upper-back rotation in one move.',
         yt:'worlds+greatest+stretch+mobility'},
+      {name:'Dynamic Leg Swings',duration:'30 sec each leg',
+        cue:'Hold a rack for support. Swing one leg front-to-back, building range each rep, 15 per leg. Then 15 side-to-side. Takes the hamstrings through their full range before rows, back extensions and leg curls.',
+        yt:'dynamic+leg+swings+warmup'},
+      {name:'Hip Hinge Drill',duration:'60 sec',
+        cue:'Feet hip-width, hands on your hips. Push the hips straight back — like closing a car door with your glutes — back flat, chest proud, soft knees, until you feel the hamstrings load. Then squeeze the glutes and drive the hips forward. 10 slow reps. Same position as T-bar rows and back extensions.',
+        yt:'hip+hinge+drill'},
       {name:'Cat-Cow + Bird Dog (Lower Back Prep)',duration:'90 sec',
         cue:'On all fours. 1) Cat-cow ×6: slowly round the whole back up to the ceiling, then let the belly sink and lift the chest — move through the lower back, not just the neck. 2) Bird dog ×6 each side: reach the opposite arm and leg long, hold 5 sec, hips level, no arching or twisting. Warms the lower back and switches on the muscles that hold it steady for rows and back extensions.',
         yt:'bird+dog+exercise',video:'https://www.youtube.com/watch?v=k2azbhhuKuM'},
@@ -786,10 +792,7 @@ const WORKOUTS = {
         yt:'around+the+world+shoulder+warm+up'},
       {name:'Forearm & Elbow Prep',duration:'60 sec',
         cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
-        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
-      {name:'Dynamic Leg Swings',duration:'30 sec each leg',
-        cue:'Hold a rack for support. Swing one leg front-to-back, building range each rep, 15 per leg. Then 15 side-to-side. Loosens the hamstrings before leg curls.',
-        yt:'dynamic+leg+swings+warmup'},
+        yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'}
     ]
   },
   C:{label:'C',title:'FULL BODY 3 · PRESS & ROW',color:'#FF2D78',
