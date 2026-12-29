@@ -246,7 +246,7 @@ input[type=number]{-moz-appearance:textfield}
   <div class="weekly-section" id="weekly-section"></div>
   <button class="set-last-btn" onclick="openSetupModal()">SET LAST COMPLETED WORKOUT</button>
   <button class="set-last-btn" onclick="resetCycle()" style="color:#FF2D78;margin-top:2px">RESET TO WEEK 1 (NEW CYCLE)</button>
-  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-29 · v39 · 3-DAY FULL BODY</div>
+  <div style="text-align:center;margin-top:14px;font-size:9px;letter-spacing:2px;color:#2e2e2e;font-family:'Barlow Condensed',sans-serif">BUILD 2026-12-29 · v40 · 3-DAY FULL BODY</div>
 </div>
 
 <!-- SETUP MODAL -->
@@ -735,9 +735,9 @@ const MUSCLE_GROUPS = ['All','Chest','Back','Shoulders','Biceps','Triceps','Legs
 const WORKOUTS = {
   A:{label:'A',title:'FULL BODY 1 · SQUAT & PULLDOWN',color:'#00E5FF',
     exercises:[
-      {name:'Hack Squat',sets:3,reps:'8',weight:'40',rest:120,tip:'Feet shoulder-width, mid-platform. Go as deep as you can with heels down and your back flat on the pad.'},
-      {name:'Incline Barbell Bench Press',sets:3,reps:'7',weight:'60',rest:120,tip:'Unrack with straight arms. Set the safeties just below chest height.'},
-      {name:'Reverse Grip Lat Pulldown',sets:5,reps:'9',weight:'60',rest:120,tip:'Palms up, shoulder-width — spares the brachioradialis.'},
+      {name:'Hack Squat',sets:3,reps:'8',weight:'40',rest:120,tip:'Warm-up sets first: empty sled ×10, then about half your working weight ×6. Feet shoulder-width, mid-platform. Go as deep as you can with heels down and your back flat on the pad.'},
+      {name:'Incline Barbell Bench Press',sets:3,reps:'7',weight:'60',rest:120,tip:'Warm-up sets first: empty bar ×10, then about half weight ×6. Unrack with straight arms. Set the safeties just below chest height.'},
+      {name:'Reverse Grip Lat Pulldown',sets:5,reps:'9',weight:'60',rest:120,tip:'One light warm-up set of 10 first. Palms up, shoulder-width — spares the brachioradialis.'},
       {name:'Machine Pec Deck Flys',sets:3,reps:'10',weight:'57',rest:120},
       {name:'Cable Lateral Raises',sets:3,reps:'15',weight:'10.5',rest:120},
       {name:'Cable Pushdown (Triceps)',sets:3,reps:'10',weight:'25',rest:120},
@@ -754,11 +754,14 @@ const WORKOUTS = {
         cue:'Sit with both knees bent 90° — one leg in front, one out to the side. Chest tall. Rotate both knees to the other side without using your hands, 8 switches. Then lean over the front shin for 3 slow breaths each side. Opens hip rotation for squat depth.',
         yt:'90+90+hip+switches+mobility'},
       {name:'Deep Squat Hold (Hip Pry)',duration:'60 sec',
-        cue:'Sink into your deepest bodyweight squat, heels down, hands together at your chest. Use your elbows to push the knees out, shift slowly side to side and rock over each foot. Hold a rack upright for balance if needed. Last drill before the bar.',
+        cue:'Sink into your deepest bodyweight squat, heels down, hands together at your chest. Use your elbows to push the knees out, shift slowly side to side and rock over each foot. Hold a rack upright for balance if needed. Then stand and do 10 slow bodyweight squats to full depth — wakes up the quads and glutes for the hack squat.',
         yt:'deep+squat+hold+hip+pry+mobility'},
       {name:'Around the World (Shoulder Warm-Up)',duration:'10–12 slow reps',
         cue:'Light dumbbells (2–5 kg) at your thighs, palms forward, arms almost straight. Sweep them out to the sides and up in one big arc until they meet overhead, then reverse the same path down. Slow and controlled, ribs down. Warms all three delt heads and the rotator cuff through full range before you press.',
         yt:'around+the+world+shoulder+warm+up'},
+      {name:"Child's Pose with Lat Stretch",duration:'30 sec each side',
+        cue:"Kneel and sit back into child's pose, arms long. Walk both hands to one side and sink the chest — feel it down the side of the back. Reach the top arm further to deepen. Opens the lats for pulldowns.",
+        yt:"child's+pose+lat+stretch"},
       {name:'Forearm & Elbow Prep',duration:'60 sec',
         cue:'No weight. 1) Palm flips: elbow tucked at your side, bent 90°, fist loose. Turn the palm up to the ceiling, then down to the floor — 10 slow turns. 2) Air curls: palm fully up, curl to the shoulder and lower slowly — 15 reps. 3) Wrist circles: 10 each direction. Both arms. Should feel like nothing; stop if it hurts.',
         yt:'forearm+pronation+supination+wrist+warm+up',video:'https://www.youtube.com/watch?v=4IoSykbQVH0'},
@@ -766,10 +769,10 @@ const WORKOUTS = {
   },
   B:{label:'B',title:'FULL BODY 2 · ROW & HINGE',color:'#FF6B35',
     exercises:[
-      {name:'Machine Chest Press',sets:3,reps:'9',weight:'57',rest:120},
-      {name:'T-Bar Row',sets:5,reps:'9',weight:'40',rest:120,tip:'Use straps. Stop if the forearm or elbow complains.'},
+      {name:'Machine Chest Press',sets:3,reps:'9',weight:'57',rest:120,tip:'One light warm-up set of 10 first.'},
+      {name:'T-Bar Row',sets:5,reps:'9',weight:'40',rest:120,tip:'One light warm-up set of 10 first. Use straps. Stop if the forearm or elbow complains.'},
       {name:'High to Low Cable Flys',sets:3,reps:'10',weight:'20',rest:120},
-      {name:'Back Extension (45 Degrees)',sets:3,reps:'12',weight:'0',rest:120,tip:'Hips just over the pad edge. Lower slow, then squeeze the glutes to rise to a straight line — don\'t over-arch at the top. Hold a plate at your chest once 12 gets easy.'},
+      {name:'Back Extension (45 Degrees)',sets:3,reps:'12',weight:'0',rest:120,tip:'8 easy reps as a warm-up first. Hips just over the pad edge. Lower slow, then squeeze the glutes to rise to a straight line — don\'t over-arch at the top. Hold a plate at your chest once 12 gets easy.'},
       {name:'Seated Leg (Hamstring) Curl',sets:3,reps:'12',weight:'37.5',rest:120},
       {name:'Incline DB Curl',sets:3,reps:'10',weight:'14',rest:120,tip:'Palm turned fully up the whole rep (thumb-up loads the brachioradialis). Light. Stop if pain rises above 3/10 or is still there the next morning.'},
       {name:'Cable Woodchop',sets:3,reps:'10',weight:'15',rest:60,tip:'Arms long and loose; the torso turns the cable. Light grip — stop if the forearm complains.'},
@@ -784,8 +787,8 @@ const WORKOUTS = {
       {name:'Hip Hinge Drill',duration:'60 sec',
         cue:'Feet hip-width, hands on your hips. Push the hips straight back — like closing a car door with your glutes — back flat, chest proud, soft knees, until you feel the hamstrings load. Then squeeze the glutes and drive the hips forward. 10 slow reps. Same position as T-bar rows and back extensions.',
         yt:'hip+hinge+drill'},
-      {name:'Cat-Cow + Bird Dog (Lower Back Prep)',duration:'90 sec',
-        cue:'On all fours. 1) Cat-cow ×6: slowly round the whole back up to the ceiling, then let the belly sink and lift the chest — move through the lower back, not just the neck. 2) Bird dog ×6 each side: reach the opposite arm and leg long, hold 5 sec, hips level, no arching or twisting. Warms the lower back and switches on the muscles that hold it steady for rows and back extensions.',
+      {name:'Cat-Cow + Bird Dog (Lower Back Prep)',duration:'2 min',
+        cue:'On all fours. 1) Cat-cow ×6: slowly round the whole back up to the ceiling, then let the belly sink and lift the chest — move through the lower back, not just the neck. 2) Bird dog ×6 each side: reach the opposite arm and leg long, hold 5 sec, hips level, no arching or twisting. Warms the lower back and switches on the muscles that hold it steady for rows and back extensions. 3) Lat reach: sit back into child\'s pose, walk both hands to one side, 20 sec each side — opens the lats for T-bar rows.',
         yt:'bird+dog+exercise',video:'https://www.youtube.com/watch?v=k2azbhhuKuM'},
       {name:'Around the World (Shoulder Warm-Up)',duration:'10–12 slow reps',
         cue:'Light dumbbells (2–5 kg) at your thighs, palms forward, arms almost straight. Sweep them out to the sides and up in one big arc until they meet overhead, then reverse the same path down. Slow and controlled, ribs down. Warms all three delt heads and the rotator cuff through full range before you press.',
@@ -797,14 +800,14 @@ const WORKOUTS = {
   },
   C:{label:'C',title:'FULL BODY 3 · PRESS & ROW',color:'#FF2D78',
     exercises:[
-      {name:'Incline Smith Machine Bench Press',sets:3,reps:'8',weight:'60',rest:120},
+      {name:'Incline Smith Machine Bench Press',sets:3,reps:'8',weight:'60',rest:120,tip:'Warm-up sets first: empty bar ×10, then about half weight ×6.'},
       {name:'Uni-Lateral Machine Chest Press',sets:2,reps:'8',weight:'50',rest:120},
-      {name:'Seated Cable Row',sets:5,reps:'10',weight:'50',rest:120,tip:'Straps. Straight bar, palms up (underhand) — spares the brachioradialis.'},
+      {name:'Seated Cable Row',sets:5,reps:'10',weight:'50',rest:120,tip:'One light warm-up set of 10 first. Straps. Straight bar, palms up (underhand) — spares the brachioradialis.'},
       {name:'DB Shoulder Press',sets:3,reps:'10',weight:'20',rest:120,tip:'Kick the dumbbells up off your knees — don\'t curl them to your shoulders.'},
       {name:'DB Lateral Raises',sets:3,reps:'15',weight:'10',rest:120},
       {name:'Single Arm Cable Pushdown',sets:3,reps:'12',weight:'12.5',rest:120},
       {name:'Cable Biceps Curl',sets:3,reps:'12',weight:'7',rest:120,tip:'Palm turned fully up, light. Lower over 3 sec. Stop if pain rises above 3/10 or is still there the next morning.'},
-      {name:'Leg Extension (Quad)',sets:2,reps:'12',weight:'79',rest:120},
+      {name:'Leg Extension (Quad)',sets:2,reps:'12',weight:'79',rest:120,tip:'Your quads haven\'t worked yet today — one light warm-up set of 10 first.'},
     ],
     mobility:[
       {name:'Thread the Needle',duration:'45 sec each side',
@@ -816,9 +819,9 @@ const WORKOUTS = {
       {name:'Doorway Pec Stretch',duration:'45 sec each side',
         cue:'Forearm on the frame, elbow at 90°. Step through and rotate away until you feel the chest open. Keep ribs down. One rep each at low, mid and high arm angles.',
         yt:'doorway+pec+chest+stretch'},
-      {name:'Wall Slides (Scap Prep)',duration:'45 sec',
-        cue:'Back and forearms flat on the wall, elbows at 90°. Slide arms overhead keeping wrists and elbows in contact. Ribs down. Ten slow reps — primes the shoulders for laterals and pressing.',
-        yt:'wall+slides+shoulder+mobility'},
+      {name:"Child's Pose with Lat Stretch",duration:'30 sec each side',
+        cue:"Kneel and sit back into child's pose, arms long. Walk both hands to one side and sink the chest — feel it down the side of the back. Reach the top arm further to deepen. Opens the lats for cable rows.",
+        yt:"child's+pose+lat+stretch"},
       {name:'Band Pull-Aparts (Palms Up)',duration:'45 sec',
         cue:'Light band at shoulder height, arms straight, palms up. Pull it apart until it touches your chest, squeezing the shoulder blades. 15 slow reps. Wakes up the rear delts and rotator cuff before overhead pressing.',
         yt:'band+pull+apart+palms+up'},
